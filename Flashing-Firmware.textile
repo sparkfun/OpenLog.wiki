@@ -4,12 +4,13 @@ This comes from the SparkFun tutorial on "STK500 bootloading":http://www.sparkfu
 
 I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programmer's Notepad, and avrdude compiled for Arduino 0017 for Windows.
 
-Things you will need:
+*Things you will need:*
 * "OpenLog":http://www.sparkfun.com/commerce/product_info.php?products_id=9530
 * Serial connection - we recommend the "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 as it is the easiest to hook up over USB
 * Power - pull power from an "Arduino":http://www.sparkfun.com/commerce/product_info.php?products_id=666 or from a "Breadboard":http://www.sparkfun.com/commerce/product_info.php?products_id=9567 with "Power Supply":http://www.sparkfun.com/commerce/product_info.php?products_id=9319
 * Wires - Strip some wire and jam it into the breadboard
 
+*The steps to upload new firmware to OpenLog:*
 # Download "avrdude.exe":http://github.com/downloads/nseidle/OpenLog/avrdude.exe, "avrdude.conf":http://github.com/downloads/nseidle/OpenLog/avrdude.conf, and the latest "firmware HEX":http://github.com/nseidle/OpenLog/raw/master/Code/main.hex (right click and save-as) from the "Downloads":http://github.com/nseidle/OpenLog/downloads page. Stick these files into an easy to navigate directory like C:\openlog.
 # Wire up the serial connection. Remember TX from the FTDI Basic goes to the RX pin on OpenLog. Read more in the "datasheet":http://wiki.github.com/nseidle/OpenLog/datasheet.
 
