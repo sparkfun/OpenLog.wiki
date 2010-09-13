@@ -50,12 +50,12 @@ From a Windows setup, Programmer's Notepad outputs:
 For linux, the line is:
 @avrdude -p atmega328p -P /dev/ttyUSB0 -c stk500v1 -b 57600 -U flash:w:main.hex@
 
-Replacing the trailing -U flash... with -t you can enter a "terminal mode" which can diagnose some problems.  See the avrdude documentation for more details.
+Replacing the trailing -U flash... with -t you can enter a "terminal mode" which can diagnose some problems. See the avrdude documentation for more details.
 
 If you try to flash your OpenLog and get this error:
 
 @>"make" program_serial@
-@D:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\bin\avrdude -p atmega328p -P COM18 -c stk500v1 -b 57600 -V -CD:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\etc\avrdude.conf    -U flash:w:main.hex@
+@D:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\bin\avrdude -p atmega328p -P COM18 -c stk500v1 -b 57600 -V -CD:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\etc\avrdude.conf  -U flash:w:main.hex@
 @avrdude: ser_open(): can't open device "COM18": The system cannot find the file specified.@
 @make: *** [program_serial] Error 1@
 @> Process Exit Code: 2@
