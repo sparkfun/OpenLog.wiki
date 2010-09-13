@@ -29,9 +29,19 @@ Remember, the list of available commands can be brought up by typing '?'.
 *cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
 * Ex: *cd ..*
 
-
 <h3>System Settings</h3>
 
 *set*: Brings up another system menu to select a baud rate. You will be able to select either *2400*, *9600*, *57600*, and *115200* bit per second baud rates. Additional baud rates are achievable but these are the most common baud rates IMO, so that's all I've added. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
 
 Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to *9600bps*.
+
+<h3>Low Level Commands</h3>
+
+*cat* _file_: Writes the contents of a file in hex to the screen for viewing. This is sometimes helpful to see that a file is recording correctly without having to pull the SD card and view the file on a computer.
+* Ex: *cat record1.txt*
+
+*disk*: Shows card manufacturer, status, file system capacity and free storage space.
+
+*init*: Re-initializes the and re-opens the SD card. This is helpful if the SD card stops responding.
+
+*sync*: Synchronize, or write the current contents of the buffer to the SD card. This command is useful if you have less than 512 characters in the buffer and want to have them committed to the SD card.
