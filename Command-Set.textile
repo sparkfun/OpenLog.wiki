@@ -1,8 +1,10 @@
 Remember, the list of available commands can be brought up by typing '?'.
 
-*new* _file_: Creates a new file (named _file_) in the current directory. 
-Ex: p(example1). new test_file.txt
+*new* _file_: Creates a new file (named _file_ ) in the current directory. 
+* Ex: *new test_file.txt*
 
-*append* _file_: Appends text to the end of _file_
+*append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt.
+* Ex: *append trash-temps.csv*
 
-p(example1). An example
+*write* _file_ _<offset>_: Writes text to _file_ starting from the location <offset> within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
+* Ex: *write trigger_logs.f17 516*
