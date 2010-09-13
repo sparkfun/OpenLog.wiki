@@ -31,9 +31,9 @@ The four pins at the top of the board are connected to the SPI pins for programm
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
 
-Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading.
+Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading.  WARNING - some early units of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader.
 
-SD vs HCSD configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with HCSD cards).
+SD vs SDHC configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with SDHC cards).  Merely enabling SDHC in the current versions will cause the code to get very large so it won't fit.  (A parallel project for FAT32 support includes SDHC, fits in the available space and is at http://github.com/tz1/sparkfun - hyperlog and fat32cli are the openlog variants but are not directly compatible).
 
 <h3>Power</h3>
 Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exceed 6V. Output voltage on *TXO* pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
