@@ -20,6 +20,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *So what is this place?* : This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
 
+*How do I use GitHub with Windows?* : We've written a "step by step tutorial":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=165 for Windows users on how to use TortoiseGit.
+
 *How can I help?* : 
 * Play with OpenLog
 * Find problems
