@@ -33,6 +33,18 @@ STAT2 LED is sitting on PB5 (Arduino D13)
 
 Note: During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26).
 
+<h3>Design Files</h3>
+* Eagle Schematic and PCB
+* Schematic PDF
+
+All files are released under the "Creative Commons Attribution Share-Alike 3.0":http://creativecommons.org/licenses/by-sa/3.0 license. You can go crazy with the design, even sell your product based on our design but we ask that you maintain attribution on both Schematic and PCB.
+Acceptable attributions:
+* "Original Design by SparkFun" on PCB in silk no smaller than 0.04" sized text.
+* "Design by: N. Seidle" text on 1st page of Schematic no smaller than 0.07" sized text.
+or
+* "Design by: SparkFun" text on 1st page of Schematic no smaller than 0.07" sized text.
+Please do not use the SparkFun logo on a PCB that is not produced by SparkFun Inc.
+
 Example Arduino Code:
 Example C Code:
 What is the limit on the number of files I can create in the root directory?
