@@ -12,6 +12,8 @@ Yes, that's us. We rock. OpenLog is small, cheap, and does one thing well, log d
 
 <h3>Log-o-matic</h3>
 !http://static.sparkfun.com/images/products/08627-06-L_i_ma.jpg!
+
+!http://www.adafruit.com/images/medium/gpsshield_MED.jpg!
 Logomatic is pretty phenomenal. It uses an ARM7 LPC2148 and does some really cool stuff.
 * Obviously it datalogs
 * Has a USB mass storage device profile built in. So when you attach USB, you get a fancy drive on your computer where you can see the actual files on the SD card. This is nice because it doesn't require a "microSD card reader":http://www.sparkfun.com/commerce/product_info.php?products_id=9433.
