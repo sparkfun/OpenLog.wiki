@@ -4,6 +4,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 * OpenLog runs at 9600bps by default. This is configurable to 2400, 9600, 57600, and 115200bps. We recommend you attach a serial connection to reconfigure the unit to work at a different serial speed, but you should be able to do it in software.
 * Type ? at the '>' prompt to bring up a list of supported commands.
 * During power up, you will see '12>'. '1' indicates the serial connection is established. '2' indicates	the SD card has been successfully initialized. '>' indicates OpenLog is ready to receive commands.
+* For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
 *Features:*
 * Supports creating a new file or directory up to 16 characters including the '.' and extension. "123456789012.txt" is the longest name. Any longer and the module will re-initialize as if there was a variable sizeof error.
