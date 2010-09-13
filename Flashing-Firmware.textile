@@ -21,4 +21,15 @@ For linux, the line is:
 
 Replacing the trailing -U flash... with -t you can enter a "terminal mode" which can diagnose some problems.  See the avrdude documentation for more details.
 
+If you try to flash your OpenLog and get this error:
+
+@>"make" program_serial@
+@D:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\bin\avrdude -p atmega328p -P COM18 -c stk500v1 -b 57600 -V -CD:\software\Arduino\arduino-0017\arduino-0017\hardware\tools\avr\etc\avrdude.conf    -U flash:w:main.hex@
+@avrdude: ser_open(): can't open device "COM18": The system cannot find the file specified.@
+@make: *** [program_serial] Error 1@
+@> Process Exit Code: 2@
+@> Time Taken: 00:00@
+
+In the command above the COM port is *COM18*. On some computers the FTDI COM port will be assigned high numbers that will not work with the avrdude. Open the Device Manager on your Windows machine and find the COM port. Assign another number COM port number less than 10 like COM3 for example. Override the port if already in use but make sure you do not have any other devices connected to it (like a cable plugged in to a COM port).
+
 (something about the correct fuse settings should be added here).
