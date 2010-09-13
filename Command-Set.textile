@@ -1,5 +1,7 @@
 Remember, the list of available commands can be brought up by typing '?'.
 
+<h3>Basic Commands</h3>
+
 *new* _file_: Creates a new file (named _file_ ) in the current directory. 
 * Ex: *new test_file.txt*
 
