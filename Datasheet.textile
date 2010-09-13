@@ -31,8 +31,11 @@ Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 
 
 SD vs HCSD configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with HCSD cards).
 
-STAT1 LED is sitting on PD5 (Arduino D5)
-STAT2 LED is sitting on PB5 (Arduino D13)
+<h3>Status LEDs</h3>
+* STAT1 LED is sitting on PD5 (Arduino D5)
+This LED 
+* STAT2 LED is sitting on PB5 (Arduino D13)
+This LED is attached to the SPI Serial Clock line. You will see this LED flash rarely. It only turns on when the SPI interface is active and this is rare as the OpenLog buffers 512 bytes at a time before recording to the SD card. Recording 512 bytes is very fast so the LED is on for very little.
 
 <h3>Power</h3>
 Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exceed 6V. Output voltage on *TXO* pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
