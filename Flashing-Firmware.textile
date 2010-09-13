@@ -1,3 +1,11 @@
 Once you get setup to flash OpenLog, it's so easy and quick, you'll be developing faster than ever before. But it does take some work up front.
 
 This comes from the SparkFun tutorial on "STK500 bootloading":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=142 under the *Serial bootloading an Arduino board* section.
+
+I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programmer's Notepad, and avrdude compiled for Arduino 0017 for Windows.
+
+The major things to know:
+* avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
+* You may also need to use avrdude.conf from Arduino in order to support ATmega328.
+
+You will 
