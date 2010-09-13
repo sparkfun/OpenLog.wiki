@@ -78,6 +78,7 @@ You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you h
 
 !http://cloud.github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
+
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-to-FTDI-Basic.jpg!
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
