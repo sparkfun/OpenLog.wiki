@@ -11,5 +11,7 @@ microSD to full sized adapter:
 http://www.dealextreme.com/details.dx/sku.27001
 If the card is compatible (3.3v, has the SD commands, etc.), it will work.  Including things like the EyeFi.  Note they might pull more power.
 <hr>
-I don't know if the EyeFi can be formatted and work with FAT16, and it only uploads certain picture formats like JPEG (except the Pro), but as long as the file is large enough (29k works), and is a valid JPEG, it will upload it.  However a valid JPEG can be a single pixel with just under 64K per text comment block.  I haven't tried writhing them slowly to see if it would do nothing, write a partial, or wait until the end-of-jpeg and send it.
+I don't know if the EyeFi can be formatted and work with FAT16, and it only uploads certain picture formats like JPEG (except the Pro), but as long as the file is large enough, and is a valid JPEG, it will upload it.  However a valid JPEG can be a single pixel with just under 64K per text comment block.  I haven't tried writing them slowly to see if it would do nothing, write a partial, or wait until the end-of-jpeg and send it.
+<hr>
+Experimental FAT32/SDHC firmware: http://github.com/tz1/sparkfun - hyperlog is targeted at OpenLog hardware
 <hr>
