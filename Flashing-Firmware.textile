@@ -1,0 +1,3 @@
+Once you get setup to flash OpenLog, it's so easy and quick, you'll be developing faster than ever before. But it does take some work up front.
+
+This comes from the SparkFun tutorial on "STK500 bootloading":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=142 under the *Serial bootloading an Arduino board* section.
