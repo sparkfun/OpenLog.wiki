@@ -53,6 +53,8 @@ Note: During an append, OpenLog will buffer 512 characters at a time. That means
 <h3>Dimensions</h3>
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
 
+<h3>Troubleshooting</h3>
+Blinking LED error codes
 
 Example Arduino Code:
 Example C Code:
