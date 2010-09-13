@@ -1,5 +1,5 @@
-* Eagle Schematic and PCB
-* Schematic PDF
+* Eagle "Schematic":http://github.com/nseidle/OpenLog/blob/master/OpenLog.sch and "PCB":http://github.com/nseidle/OpenLog/blob/master/OpenLog.brd
+* "Schematic PDF":http://github.com/nseidle/OpenLog/blob/master/OpenLog.pdf
 
 All files are released under the "Creative Commons Attribution Share-Alike 3.0":http://creativecommons.org/licenses/by-sa/3.0 license. You can go crazy with the design, even sell your product based on our design but we ask that you maintain attribution on both Schematic and PCB.
 
