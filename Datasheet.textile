@@ -31,7 +31,7 @@ The four pins shown at the top of the board are connected to the SPI pins for pr
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
 
-Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading.  WARNING - some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
+Please note: The preloaded STK500 serial bootloader is 2k bytes of flash, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading. *Warning:* some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
 
 SD vs SDHC configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with SDHC cards).  Merely enabling SDHC in the current versions will cause the code to get very large so it won't fit.  (A parallel project for FAT32 support includes SDHC, fits in the available space and is at http://github.com/tz1/sparkfun - hyperlog and fat32cli are the openlog variants but are not directly compatible).
 
@@ -46,7 +46,7 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 
 6mA is rare. The vast majority of the time OpenLog is idle. Writing to the SD card (6mA) happens once a 512 byte buffer fills up. Recording that buffer completes in a fraction of a second so the average consumption is very near 5mA unless you are pounding the serial port at 115200bps with a constant data stream.
 
-Note: OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
+*Note:* OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
 
 <h3>Dimensions</h3>
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
@@ -68,10 +68,16 @@ OpenLog has two onboard LEDs. STAT1 will blink with an error code if something i
 
 The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
-Example Arduino Code:
-Example C Code:
-What is the limit on the number of files I can create in the root directory?
-What is the limit of sub-directories I can create?
+*What is the limit on the number of files I can create in the root directory?* Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. When you approach 300, OpenLog can take multiple seconds to create a new file and start to log.
+*What is the limit of sub-directories I can create?* Unknown at this time
+
+Example Arduino Code: The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
+@Serial.begin(9600); //9600bps is default for OpenLog
+@Serial.println("123");
+will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/nseidle/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde
+
+Example C Code: You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
+
 
 *How do I attach a "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 board to OpenLog for configuring and bootloading?*
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
