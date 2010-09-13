@@ -8,4 +8,6 @@ The major things to know:
 * avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
 * You may also need to use avrdude.conf from Arduino in order to support ATmega328.
 
-You will 
+From my setup, Programmer's Notepad outputs:
+@> "make" program_serial@
+@C:\arduino\hardware\tools\avr\bin\avrdude -p atmega328p -P COM3 -c stk500v1 -b 57600 -CC:\arduino\hardware\tools\avr\etc\avrdude.conf -U flash:w:main.hex@
