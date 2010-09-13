@@ -11,7 +11,7 @@ I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programme
 * Wires - Strip some wire and jam it into the breadboard
 
 *The steps to upload new firmware to OpenLog:*
-# Download "avrdude.exe":http://github.com/downloads/nseidle/OpenLog/avrdude.exe, "avrdude.conf":http://github.com/downloads/nseidle/OpenLog/avrdude.conf, and the latest "firmware HEX":http://github.com/nseidle/OpenLog/raw/master/Code/main.hex (right click and save-as) from the "Downloads":http://github.com/nseidle/OpenLog/downloads page. Stick these files into an easy to navigate directory like C:\openlog.
+# Download "avrdude.exe":http://github.com/downloads/nseidle/OpenLog/avrdude.exe, "avrdude.conf":http://github.com/downloads/nseidle/OpenLog/avrdude.conf, "libusb0.dll":http://github.com/downloads/nseidle/OpenLog/libusb0.dll and the latest "firmware HEX":http://github.com/nseidle/OpenLog/raw/master/Code/main.hex (right click and save-as) from the "Downloads":http://github.com/nseidle/OpenLog/downloads page. Stick these files into an easy to navigate directory like C:\openlog.
 # Wire up the serial connection. Remember TX from the FTDI Basic goes to the RX pin on OpenLog. Read more in the "datasheet":http://wiki.github.com/nseidle/OpenLog/datasheet.
 !http://cloud.github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
 # Attach the contraption to your computer over USB and turn on the power. You will need to check the Device Manager to find out which one it is on. Remember this COM port number. (Grr, this needs a tutorial)
