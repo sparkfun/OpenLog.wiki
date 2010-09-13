@@ -20,9 +20,20 @@ I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programme
 # Once you've proven your serial connection, close the terminal window. You can't have a connection open while you run avrdude.
 # Open a command prompt in windows (click Start, then Run, type 'cmd' and press enter)
 # At the command prompt type:
-@c:
-@cd\openlog
-@avrdude.exe -p atmega328p -P COM3 -c stk500v1 -b 57600 -Cavrdude.conf -U flash:w:main.hex@
+@c:@ Enter
+@cd\openlog@ Enter
+@avrdude.exe -p atmega328p -P COM3 -c stk500v1 -b 57600 -Cavrdude.conf -U flash:w:main.hex@ Enter
+If you get a *can't open device COM3* error then you have the wrong COM port selected. You should see something like:
+@Writing | ################################################## | 100% 13.17s@
+@avrdude.exe: 22836 bytes of flash written@
+@avrdude.exe: verifying flash memory against main.hex:@
+@avrdude.exe: load data flash data from input file main.hex:@
+@avrdude.exe: input file main.hex auto detected as Intel Hex@
+@avrdude.exe: input file main.hex contains 22836 bytes@
+@avrdude.exe: reading on-chip flash data:@
+@Reading | ################################################## | 100% 9.73s@
+Yay! You've upgraded OpenLog
+# Once the complete, open up a terminal again, open the COM port and you should see '*12<*'. Good. Press ctrl+z to drop to command mode. Now type '*?*'. This will bring up the help menu and will display the version of OpenLog firmware at the top. Something like *OpenLog v1.5*. Congrats! You're done!
 
 The major things to know:
 
