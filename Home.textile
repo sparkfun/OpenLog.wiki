@@ -1,18 +1,21 @@
 <h3>OpenLog - Open source data logging</h4>
 
+!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog.jpg!
+
+OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The ATmega328 should be able to talk to high capacity (larger than 2GB) SD cards. The whole purpose of this logger was to create a logger that just powered up and worked. OpenLog ships with a standard serial bootloader so you can load new firmware with a simple serial connection.
+
 *I just want it to work* : Go to the "product page":http://www.sparkfun.com/commerce/product_info.php?products_id=9530 and buy OpenLog. We pre-program the device with latest firmware.
 
-*What are the commands I can use?*: You can find the datasheet here.
+*What are the commands I can use?* : You can find the datasheet here.
 
-*So what is this place?*: This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
+*So what is this place?* : This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
 
 *How can I help?*: 
 * Play with OpenLog
 * Find problems
 * Suggest improvements
-* Let us know
 * Fix them
 
 The top problem at the moment is FAT32 compatibility. SD cards are great, but they are harder and harder to find in the basic 1GB and 2GB forms. If they get much larger (4GB) then we must be able to read/write in FAT32. Roland Riegel has written support for FAT32 but it is not yet functional on the OpenLog.
 
-You can also help us with the documentation. We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing to the datasheet documentation.
+You can also help us with the documentation. We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing to the "datasheet":http://wiki.github.com/nseidle/OpenLog/openlog-datasheet.
