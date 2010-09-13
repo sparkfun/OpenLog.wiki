@@ -1,3 +1,8 @@
 Remember, the list of available commands can be brought up by typing '?'.
 
-*new _file_*: Creates a new file (named _file_) in the current directory 
+*new* _file_: Creates a new file (named _file_) in the current directory. 
+Ex: p(example1). new test_file.txt
+
+*append* _file_: Appends text to the end of _file_
+
+p(example1). An example
