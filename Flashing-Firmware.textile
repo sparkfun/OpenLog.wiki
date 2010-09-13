@@ -23,7 +23,7 @@ I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programme
 @c:@ Enter
 @cd\openlog@ Enter
 @avrdude.exe -p atmega328p -P COM3 -c stk500v1 -b 57600 -Cavrdude.conf -U flash:w:main.hex@ Enter
-If you get a *can't open device COM3* error then you have the wrong COM port selected. You should see something like:
+If you get a *can't open device COM3* error then you have the wrong COM port selected. Replace *COM3* with *COM*(whatever your com port number is). You should see something like:
 @Writing | ################################################## | 100% 13.17s@
 @avrdude.exe: 22836 bytes of flash written@
 @avrdude.exe: verifying flash memory against main.hex:@
@@ -35,8 +35,7 @@ If you get a *can't open device COM3* error then you have the wrong COM port sel
 Yay! You've upgraded OpenLog
 # Once the complete, open up a terminal again, open the COM port and you should see '*12<*'. Good. Press ctrl+z to drop to command mode. Now type '*?*'. This will bring up the help menu and will display the version of OpenLog firmware at the top. Something like *OpenLog v1.5*. Congrats! You're done!
 
-The major things to know:
-
+*The major things to know:*
 * avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
 * In any case you should have a very recent version of avrdude to support the processor.  Check for updates.
 * avrdude for linux doesn't do the DTR toggle so you will have to reset manually.
@@ -62,5 +61,3 @@ If you try to flash your OpenLog and get this error:
 @> Time Taken: 00:00@
 
 In the command above the COM port is *COM18*. On some computers the FTDI COM port will be assigned high numbers that will not work with the avrdude. Open the Device Manager on your Windows machine and find the COM port. Assign another number COM port number less than 10 like COM3 for example. Override the port if already in use but make sure you do not have any other devices connected to it (like a cable plugged in to a COM port).
-
-(something about the correct fuse settings should be added here).
