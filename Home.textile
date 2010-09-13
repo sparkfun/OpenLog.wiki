@@ -1,6 +1,6 @@
 <h3>OpenLog - Open source data logging</h4>
 
-!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog.jpg!
+!http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
 
 OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The ATmega328 should be able to talk to high capacity (larger than 2GB) SD cards. The whole purpose of this logger was to create a logger that just powered up and worked. OpenLog ships with a standard serial bootloader so you can load new firmware with a simple serial connection.
 
