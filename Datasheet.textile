@@ -58,15 +58,15 @@ This LED toggles on/off every time a new character is received. This LED helps t
 This LED is attached to the SPI Serial Clock line. You will see this LED flash rarely. It only turns on when the SPI interface is active and this is rare as the OpenLog buffers 512 bytes at a time before recording to the SD card. Recording 512 bytes is very fast so the LED is on for very little.
 
 <h3>Troubleshooting</h3>
-The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't make sure your TX and RX lines are configured correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
+The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't, make sure your *TXO* and *RXI* pins are connected correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
 
-OpenLog communicates with TTL, not RS232, so you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115, or the "FT2332 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
+OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115, or the "FT2332 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
 
-OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are only two codes:
+OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are two error codes:
 * 3 Blinks: The SD card failed to initialize. You may need to format the card with FAT/FAT16 on a computer.
 * 5 Blinks: OpenLog has changed to a new baud rate and needs to be power cycled.
 
-The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this features available, and some that do not and we were not sure which socket would be available when production began.
+The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this features available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
 Example Arduino Code:
 Example C Code:
