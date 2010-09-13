@@ -45,4 +45,9 @@ The command structure is great for advanced users, but we created OpenLog becaus
 
 !http://www.adafruit.com/images/medium/gpsshield_MED.jpg!
 
-There are various SD shields for the Arduino including SparkFun's "microSD Shield":http://www.sparkfun.com/commerce/product_info.php?products_id=9520 and AdaFruit's "GPS logger shield kit":http://www.adafruit.com/index.php?main_page=product_info&products_id=98. These work very well, but in general require the FAT code to be located on the Arduino's ATmega. FAT is fairly large and burly and we wanted to offload the majority of functionality to an external board. Remember, your project should be your project - don't get hung up on the peripheral requirements.
+There are various SD shields for the Arduino including SparkFun's "microSD Shield":http://www.sparkfun.com/commerce/product_info.php?products_id=9520 and AdaFruit's "GPS logger shield kit":http://www.adafruit.com/index.php?main_page=product_info&products_id=98. These work very well, but in general require the FAT code to be located on the Arduino's ATmega. We wanted to offload the work of the fairly involved details of the FAT filesystem and SD card to a separate processor.  Remember, your project should be your project - don't get hung up on the peripheral requirements.
+
+<h3>JPEG Trigger</h3>
+!http://static.sparkfun.com/images/products/09459-01.jpg!
+
+Yes, it can be reprogrammed to work similarly to OpenLog.  It doesn't come with the arduino bootloader, and the crystal is slightly different, and you have one big RGB LED instead of two tiny greens, but you also have more pins to play with and can talk to more "standard" baud rates - 921600, 460800, 230400, 115200 (much more exact).
