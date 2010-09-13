@@ -1,12 +1,12 @@
 OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The ATmega328 should be able to talk to high capacity (larger than 2GB) SD cards. The whole purpose of this logger was to create a logger that just powered up and worked. OpenLog ships with a standard serial bootloader so you can load new firmware with a simple serial connection.
 
 <h3>The Basics</h3>
-* OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 9600, 57600, and 115200bps. We recommend you attach a serial connection to reconfigure the unit to work at a different serial speed, but you should be able to do it in software.
+* OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 4800, 9600, 19200, 57600, and 115200bps. We recommend you attach a serial connection to reconfigure the unit to work at a different serial speed, but you should be able to do it in software.
 * During power up, you will see *12>* or *12<*. *1* indicates the serial connection is established. *2* indicates the SD card has been successfully initialized. 
 ** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
 ** '*>*' indicates OpenLog is ready to receive commands.
 * Type *?* at the *>* prompt to bring up a list of supported commands.
-* If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) will exit logging mode and enter command mode.
+* If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
@@ -19,19 +19,19 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 * *GND*: Ground
 * *BLK*: This pin is connected to GND. Connect this pin to *BLK* on the Arduino Pro Mini.
 
-The four pins at the top of the board are connected to the SPI pins for programming. We use a special pogo-pin jig to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
+The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special "pogo-pin jig":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=138 to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
 <h3>Features</h3>
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
-* Supports *2400*, *9600*, *57600*, and *115200* serial baud rates at 8-N-1.
+* Supports *2400*, *4800*, *9600*, *19200*, *57600*, and *115200* serial baud rates at 8-N-1.
 * Supports creating a new file or directory up to 16 characters including the '.' and extension. "123456789012.txt" is the longest name. Any longer and the module will re-initialize as if there was a variable sizeof error.
 * Capital letters, white space, and other characters are supported ("Hi there#$_.txt").
 * Recording constant 115200bps datastreams are supported. Throw it everything you've got!
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
-* If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps.
+* If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
 
-Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading.  WARNING - some early units of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader.
+Please note: The preloaded STK500 serial bootloader is 2k, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading.  WARNING - some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
 
 SD vs SDHC configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with SDHC cards).  Merely enabling SDHC in the current versions will cause the code to get very large so it won't fit.  (A parallel project for FAT32 support includes SDHC, fits in the available space and is at http://github.com/tz1/sparkfun - hyperlog and fat32cli are the openlog variants but are not directly compatible).
 
@@ -41,12 +41,12 @@ Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exce
 OpenLog has reverse power protection. The Micrel voltage regulator can take some serious abuse (reverse power applied, over current shut down, over voltage protection). All parts are static sensitive, but the ATmega328 and Micrel regulator have built-in static protection.
 
 *Current consumption:*
-* 8mA Idle
-* 18mA Actively writing to a file
+* 2mA Idle
+* 6mA Actively writing to a file
 
-18mA is rare. The vast majority of the time OpenLog is idle. Writing to the SD card (18mA) happens once a 512 byte buffer fills up. Recording that buffer completes in a fraction of a second so the average consumption is very near 8mA unless you are pounding the serial port at 115200bps with a constant data stream.
+6mA is rare. The vast majority of the time OpenLog is idle. Writing to the SD card (6mA) happens once a 512 byte buffer fills up. Recording that buffer completes in a fraction of a second so the average consumption is very near 5mA unless you are pounding the serial port at 115200bps with a constant data stream.
 
-Note: During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26).
+Note: OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
 
 <h3>Dimensions</h3>
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
@@ -66,7 +66,7 @@ OpenLog has two onboard LEDs. STAT1 will blink with an error code if something i
 * 3 Blinks: The SD card failed to initialize. You may need to format the card with FAT/FAT16 on a computer.
 * 5 Blinks: OpenLog has changed to a new baud rate and needs to be power cycled.
 
-The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this features available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
+The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
 Example Arduino Code:
 Example C Code:
