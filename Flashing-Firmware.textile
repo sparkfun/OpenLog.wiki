@@ -15,7 +15,7 @@ I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programme
 # Wire up the serial connection. Remember TX from the FTDI Basic goes to the RX pin on OpenLog. Read more in the "datasheet":http://wiki.github.com/nseidle/OpenLog/datasheet.
 !http://cloud.github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
 # Attach the contraption to your computer over USB and turn on the power. You will need to check the Device Manager to find out which one it is on. Remember this COM port number. (Grr, this needs a tutorial)
-# Now open up a terminal on that COM port with the correct baud rate - the default for OpenLog is *9600bps*. I use hyperterminal in Windows XP but Vista doesn't have a terminal program (way to go Microsoft!) so you may want to check out "TeraTerm Pro":http://www.ayera.com/teraterm/ ("just download it":http://www.ayera.com/teraterm/ttpro313.zip)
+# Now open up a terminal on that COM port with the correct baud rate - the default for OpenLog is *9600bps*. I use hyperterminal in Windows XP but Vista doesn't have a terminal program (way to go Microsoft!) so you may want to check out "TeraTerm Pro":http://www.ayera.com/teraterm/ ("just download it":http://www.ayera.com/teraterm/ttpro313.zip).
 # Once you have the terminal open, you should see '*12<*'. Good! This means that OpenLog is open for business and ready to receive characters. If you don't see these characters, check that TX and RX are correctly wired. Make sure you have LEDs turned on, if not check your power connections.
 # Once you've proven your serial connection, close the terminal window. You can't have a connection open while you run avrdude.
 # Open a command prompt in windows (click Start, then Run, type 'cmd' and press enter)
@@ -33,7 +33,7 @@ If you get a *can't open device COM3* error then you have the wrong COM port sel
 @avrdude.exe: reading on-chip flash data:@
 @Reading | ################################################## | 100% 9.73s@
 Yay! You've upgraded OpenLog
-# Once the complete, open up a terminal again, open the COM port and you should see '*12<*'. Good. Press ctrl+z to drop to command mode. Now type '*?*'. This will bring up the help menu and will display the version of OpenLog firmware at the top. Something like *OpenLog v1.5*. Congrats! You're done!
+# Once the complete, open up a terminal again, open the COM port and you should see '*12<*'. Good. Press ctrl+z three times to drop to command mode. Now type '*?*'. This will bring up the help menu and will display the version of OpenLog firmware at the top. Something like *OpenLog v1.51*. Congrats! You're done!
 
 *The major things to know:*
 * avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
