@@ -10,6 +10,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *What are the commands I can use?* : The command set is available "here":http://wiki.github.com/nseidle/OpenLog/command-set. You can find the datasheet "here":http://wiki.github.com/nseidle/OpenLog/datasheet.
 
+*Known Issues*: Please see the "Issues":http://github.com/nseidle/OpenLog/issues tab up above.
+
 *So what is this place?* : This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
 
 *How can I help?* : 
