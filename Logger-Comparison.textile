@@ -1,5 +1,23 @@
-OpenLog
-Log-o-matic
+This is a quick comparison of the different FAT data loggers that we know of in the embedded world.
+
+<h3>OpenLog</h3>
+!http://static.sparkfun.com/images/products/09530-01.jpg!
+Yes, that's us. We rock. OpenLog is small, cheap, and does one thing well, log data. 
+* Very few bells and whistles
+* Based on ATmega328 @ 16MHz and 3.3V
+* Mates directly with "Arduino Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9219 and "Arduino Pro Mini":http://www.sparkfun.com/commerce/product_info.php?products_id=9218
+* Basic serial STK500 bootloader comes pre-installed so that you can tweak the firmware to your heart's content
+
+<h3>Log-o-matic</h3>
+!http://static.sparkfun.com/images/products/08627-06-L.jpg!
+Logomatic is pretty phenomenal. It uses an LPC2148 and does some really cool stuff.
+* Obviously it datalogs
+* Has a USB mass storage device profile built in. So when you attach USB, you get a fancy drive on your computer where you can see the actual files on the SD card. This is nice because it doesn't require a "microSD card reader":http://www.sparkfun.com/commerce/product_info.php?products_id=9433.
+* Has an external battery connector. This makes the board a very independent data logger; you don't need any other microcontroller.
+* Has RTC for file date/time data.
+* On/Off switch is handy
+* Comes with SD+USB bootloader that allows the end user to tweak firmware for their own "bubble logging":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=131 projects.
+
 uLog
 uDrive
 SD Shields
