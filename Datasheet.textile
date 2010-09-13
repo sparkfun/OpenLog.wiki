@@ -3,8 +3,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 <h3>The Basics</h3>
 * OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 9600, 57600, and 115200bps. We recommend you attach a serial connection to reconfigure the unit to work at a different serial speed, but you should be able to do it in software.
 * During power up, you will see *12>* or *12<*. *1* indicates the serial connection is established. *2* indicates the SD card has been successfully initialized. 
-** *<* indicates OpenLog is ready and will log any serial data received (this is the default mode)
-** *>* indicates OpenLog is ready to receive commands.
+** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
+** '*>*' indicates OpenLog is ready to receive commands.
 * Type ? at the '>' prompt to bring up a list of supported commands.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
@@ -21,11 +21,12 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 The four pins at the top of the board are connected to the SPI pins for programming. We use a special pogo-pin jig to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
 <h3>Features</h3>
+* Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
+* Supports *2400*, *9600*, *57600*, and *115200* serial baud rates at 8-N-1.
 * Supports creating a new file or directory up to 16 characters including the '.' and extension. "123456789012.txt" is the longest name. Any longer and the module will re-initialize as if there was a variable sizeof error.
 * Capital letters, white space, and other characters are supported ("Hi there#$_.txt").
 * Recording constant 115200bps datastreams are supported. Throw it everything you've got!
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
-* Type 'set' to enter baud rate configuration menu. Select the baud rate and press enter. You will then see a message 'Going to 9600bps...' or some such message. You will need to power down OpenLog, change your system UART settings to match the new OpenLog baud rate and then power OpenLog back up.
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
 
