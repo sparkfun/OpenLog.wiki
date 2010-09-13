@@ -24,7 +24,19 @@ Logomatic is pretty phenomenal. It uses an ARM7 LPC2148 and does some really coo
 
 <h3>uLog</h3>
 !http://static.sparkfun.com/images/products/09228-1_i_ma.jpg!
-The uLog (pronouced _micro log_) is a very compact data logger. It was designed for use with rocketry and accelerometers. 
+The "uLog":http://www.sparkfun.com/commerce/product_info.php?products_id=9228 (pronouced _micro log_) is a very compact data logger. It was designed for use with "rocketry and accelerometers":http://www.sparkfun.com/commerce/news.php?id=283 but has many applications.
+* Uses an ATtiny24 to read up to 3 channels of analog data
+* 16 mega bit on-board EEPROM is a little limiting (only 1MB of usable space across 3 analog channels)
+* Has on-board power connector which makes it very easy to use
 
-uDrive
-SD Shields
+<h3>uDrive</h3>
+!http://static.sparkfun.com/images/products/08567-01-L_i_ma.jpg!
+The MicroDrive from 4D Systems is very good but we found some limitations.
+* Very well documented
+* Auto-baud feature is neat, but can be difficult for first time users
+* Has advanced features including read/write file locations
+The command structure is great for advanced users, but we created OpenLog because we believe 90% of users just need something basic that logs serial immediately.
+
+<h3>SD Shields</h3>
+!http://static.sparkfun.com/images/products/09520-01_i_ma.jpg!
+There are various SD shields for the Arduino including SparkFun's "microSD Shield":http://www.sparkfun.com/commerce/product_info.php?products_id=9520 and AdaFruit's "GPS logger shield kit":http://www.adafruit.com/index.php?main_page=product_info&products_id=98. These work very well, but in general require the FAT code to be located on the Arduino's ATmega. FAT is fairly large and burly and we wanted to offload the majority of functionality to an external board. Remember, your project should be your project - don't get hung up on the peripheral requirements.
