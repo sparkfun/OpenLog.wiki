@@ -14,6 +14,7 @@ Remember, the list of available commands can be brought up by typing '?'.
 *rm* _file_: Deletes _file_ from the current directory.
 * Ex: *rm me.txt*
 
+
 <h3>Directory Manipulation</h3>
 
 *ls*: Shows the content of the current directory
@@ -27,6 +28,7 @@ Remember, the list of available commands can be brought up by typing '?'.
 
 *cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
 * Ex: *cd ..*
+
 
 <h3>System Settings</h3>
 
