@@ -51,6 +51,8 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 
 <h3>System Settings</h3>
 
+Remember, on version 1.6 and above, system configuration can be done via the *CONFIG.txt* file.
+
 *set*: Brings up a system menu to select the boot up mode. These settings will occur at the next power-on and are stored in non-volatile EEPROM:
 # *New File Logging* (default) : This mode creates a new file each time OpenLog powers up. OpenLog will transmit '*1*' (UART is alive) then '*2*' (SD card is initialized) then '*<*' (OpenLog is ready to receive data). All data will be recorded to a LOG#####.txt. The ##### number increases every time you power up OpenLog. This number is stored in EEPROM and can be reset from the *set* menu. All received characters are not echoed. You can exit this mode and enter command mode by sending Ctrl+z (ASCII 26). All buffered data will be stored. 
 *Note:* If too many logs have been created (65533 logs is max), OpenLog will output error '*!Too many logs:1!*', then exit this mode, then it will drop to Command Prompt. If you are parsing OpenLog output, look for '*12<*' before sending serial strings. If you see '*12!*Too many logs...' instead, you know there has been an error.
