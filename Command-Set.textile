@@ -6,5 +6,17 @@ Remember, the list of available commands can be brought up by typing '?'.
 *append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt.
 * Ex: *append trash-temps.csv*
 
-*write* _file_ _<offset>_: Writes text to _file_ starting from the location <offset> within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
+*write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
 * Ex: *write trigger_logs.f17 516*
+
+*rm* _file_: Deletes _file_ from the current directory.
+* Ex: *rm me.txt*
+
+*md* _directory_: Creates a sub directory in the current directory.
+* Ex: *md july_14*
+
+*cd _directory_: Change to a sub directory
+* Ex: *cd day_22*
+
+*cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
+* Ex: *cd ..*
