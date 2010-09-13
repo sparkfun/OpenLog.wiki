@@ -1,5 +1,25 @@
 Once you get setup to flash OpenLog, it's so easy and quick, you'll be developing faster than ever before. But it does take some work up front.
 
+*Most general way:*
+
+Make a correct connection between the PC and the openLog: Get a MAX232, and connect it to the openlog, find a PC with RS232 port, either an old desktop PC or use some USB to Serial adapter. Link the RX, TX and GND of these components toghether following the pinout indicated by the datasheets (pay attention the the cables and on-the-fly cabling).
+
+Once you get this setupped, take "putty" (or any other simple terminal program, putty is without install) and look for the real/emulated serial port at which COMx happened to be allocated, set the speed at 9600bps (defauld one) and make the connection. Hit some times ctrl+z (depending on the firmware 1 or 3 should be enough) at some time you should get ">" which is the prompt; press "?" plus enter and you should get the menù.
+
+Now, to flash the new firmware, put in the same directory the file avrdude.conf, avrdude.exe, libusb0.dll and main.hex (you can find them downhere in the page). Open a command prompt and cd-your way to this folder. Write on the command line (cut and paste) this line:
+
+@avrdude.exe -p atmega328p -P COM1 -c stk500v1 -b 57600 -Cavrdude.conf -U flash:w:main.hex@
+
+but DO NOT press enter.
+
+Now, be sure the openLog is connected the the pc via the setup done before and ower it down, now you have a window of 500ms (an eternity in computers) where you have to 1)power up the openLog 2)hit enter at the command prompt to issue the reflash command.
+
+If the timing is right, the flashing process is started and you should read some fancy words and some "###" running inside the command line window.Good! after to process is terminated (no more than 30 seconds) you can power cicle the unit and reconnect via terminal program, and check with the "?" command the new version.
+
+If your timing was not right, simply, powerdown the unit, reload the command on the command line and repeat the procedure until you succeed. I'm not assuring, but it's really higly unlikely that you can damage the unit while you try to reflash.
+
+*STK500 Bootloading method*
+
 This comes from the SparkFun tutorial on "STK500 bootloading":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=142 under the *Serial bootloading an Arduino board* section.
 
 I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programmer's Notepad, and avrdude compiled for Arduino 0017 for Windows.
