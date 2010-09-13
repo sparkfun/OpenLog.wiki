@@ -5,9 +5,20 @@ This comes from the SparkFun tutorial on "STK500 bootloading":http://www.sparkfu
 I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programmer's Notepad, and avrdude compiled for Arduino 0017 for Windows.
 
 The major things to know:
-* avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
-* You may also need to use avrdude.conf from Arduino in order to support ATmega328.
 
-From my setup, Programmer's Notepad outputs:
+* avrdude.exe compiled for Arduino 0017 has the DTR line wiggle built in. Toggling DTR causes Arduinos, and OpenLog to reset. I do not believe the stock avrdude has this feature built in. Therefore, you will need to use the avrdude that comes with Arduino.
+* In any case you should have a very recent version of avrdude to support the processor.  Check for updates.
+* avrdude for linux doesn't do the DTR toggle so you will have to reset manually.
+* To reset manually, get a small bit of wire and find the reset connection on the 4 hole SPI interface - it is the square connection hole near the "O" where it says OpenLog on the silkscreen.  Short that pin to a ground - the connector for the 6 pin at the opposite corner is ground, as is the metal case for the micro SD card (which is directly below the reset hole).  The bootloader is only active for a fraction of a second so you need to hit enter and do the reset at the same time.
+* If avrdude says it doesn't recognize the AVR type you also need to get the avrdude.conf file from Arduino in order to support ATmega328.
+
+From a Windows setup, Programmer's Notepad outputs:
 @> "make" program_serial@
 @C:\arduino\hardware\tools\avr\bin\avrdude -p atmega328p -P COM3 -c stk500v1 -b 57600 -CC:\arduino\hardware\tools\avr\etc\avrdude.conf -U flash:w:main.hex@
+
+For linux, the line is:
+@avrdude -p atmega328p -P /dev/ttyUSB0 -c stk500v1 -U flash:w:main.hex@
+
+Replacing the trailing -U flash... with -t you can enter a "terminal mode" which can diagnose some problems.  See the avrdude documentation for more details.
+
+(something about the correct fuse settings should be added here).
