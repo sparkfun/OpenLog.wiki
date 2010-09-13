@@ -60,6 +60,8 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 <h3>Troubleshooting</h3>
 The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't, make sure your *TXO* and *RXI* pins are connected correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
 
+*I don’t know what baud rate I put it into! Help! :* Emergency reset - aka factory defaults. If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps. After a power up you should see '*12<*'. To get OpenLog into command mode, press ctrl+z three times.
+
 OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115, or the "FT2332 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
 
 OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are two error codes:
