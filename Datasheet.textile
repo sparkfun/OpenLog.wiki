@@ -22,9 +22,9 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special "pogo-pin jig":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=138 to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
 <h3>Status LEDs</h3>
-* STAT1 LED is sitting on PD5 (Arduino D5)
+* STAT1 LED is the LED shown above, right of the word OpenLog and is sitting on PD5 (Arduino D5)
 This LED toggles on/off every time a new character is received. This LED helps troubleshoot and indicate serial communication is working.
-* STAT2 LED is sitting on PB5 (Arduino D13)
+* STAT2 LED is the LED shown above, left of the word OpenLog and is sitting on PB5 (Arduino D13)
 This LED is attached to the SPI Serial Clock line. You will see this LED flash rarely. It only turns on when the SPI interface is active and this is rare as the OpenLog buffers 512 bytes at a time before recording to the SD card. Recording 512 bytes is very fast so the LED is on for very little.
 
 <h3>Features</h3>
