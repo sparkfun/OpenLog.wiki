@@ -6,14 +6,15 @@ I'm sorry, I use Windows, so much of this will be oriented for WinAVR, Programme
 
 Things you will need:
 OpenLog
-Serial connection - we recommend the FTDI Basic as it is the easiest to hook up over USB
-Power - pull power from an Arduino or from a Breadboard with Power Supply
+Serial connection - we recommend the "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 as it is the easiest to hook up over USB
+Power - pull power from an "Arduino":http://www.sparkfun.com/commerce/product_info.php?products_id=666 or from a "Breadboard":http://www.sparkfun.com/commerce/product_info.php?products_id=9567 with "Power Supply":http://www.sparkfun.com/commerce/product_info.php?products_id=9319
 Wires - Male to Female jumpers are worth their weight in gold
 
-1) Downloading the latest "firmware HEX":http://github.com/nseidle/OpenLog/raw/master/Code/main.hex, "avrdude.exe":http://github.com/downloads/nseidle/OpenLog/avrdude.exe, and "avrdude.conf":http://github.com/downloads/nseidle/OpenLog/avrdude.conf from the "Downloads":http://github.com/nseidle/OpenLog/downloads page. Stick these files into an easy to navigate directory like C:\openlog.
+1) Download "avrdude.exe":http://github.com/downloads/nseidle/OpenLog/avrdude.exe, "avrdude.conf":http://github.com/downloads/nseidle/OpenLog/avrdude.conf, and the latest "firmware HEX":http://github.com/nseidle/OpenLog/raw/master/Code/main.hex (right click and save-as) from the "Downloads":http://github.com/nseidle/OpenLog/downloads page. Stick these files into an easy to navigate directory like C:\openlog.
+2) Wire up the serial connection. Remember TX from the FTDI Basic goes to the RX pin on OpenLog. Read more in the "datasheet":http://wiki.github.com/nseidle/OpenLog/datasheet.
 
-3) Wire up the serial connection:
-Remember TX from the FTDI basic goes to the RX pin on OpenLog
+!http://cloud.github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
+
 4) Attach the contraption to your computer over USB. You will need to check the Device Manager to find out which one it is on. Remember this number. (Grr, this needs a tutorial)
 5) Now open up a terminal on that COM port with the correct baud rate. Probably 9600bps. I use hyperterminal in Windows XP but Vista doesn't have a terminal program (way to go microsoft!) so you may want to check out "TeraTerm Pro":http://www.ayera.com/teraterm/ ("just download it":http://www.ayera.com/teraterm/ttpro313.zip)
 6) Once you have the terminal open, you should see '*12<*'. Good! This means that OpenLog is open for business and ready to receive characters. If you don't see these characters, check that TX and RX are correctly wired. Make sure you have LEDs turned on, if not check your power connections.
