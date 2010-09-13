@@ -6,7 +6,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *I just want it to work* : Go to the "product page":http://www.sparkfun.com/commerce/product_info.php?products_id=9530 and buy OpenLog. We pre-program the device with latest firmware.
 
-*What are the commands I can use?* : You can find the datasheet here.
+*What are the commands I can use?* : You can find the datasheet "here":http://wiki.github.com/nseidle/OpenLog/openlog-datasheet.
 
 *So what is this place?* : This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
 
