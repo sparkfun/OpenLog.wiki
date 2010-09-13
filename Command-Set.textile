@@ -77,3 +77,11 @@ Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety 
 *init*: Re-initializes the and re-opens the SD card. This is helpful if the SD card stops responding.
 
 *sync*: Synchronize, or write the current contents of the buffer to the SD card. This command is useful if you have less than 512 characters in the buffer and want to have them committed to the SD card.
+
+<h3>Configuring OpenLog via a File</h3>
+
+As of firmware version 1.6 and above, you no longer need to use a terminal to reconfigure OpenLog. Simply edit the *CONFIG.txt* file and change _9600_ to _57600_ and OpenLog will operate at 57600bps the next time you power it up. This is pretty handy! Rather than hooking up a serial connection and opening up a terminal window, you can now edit many of the settings on OpenLog via an SD card reader and a text editor.
+
+The default config file looks like this:
+
+*disk*: Shows card manufacturer, status, file system capacity and free storage space.
