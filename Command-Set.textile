@@ -16,6 +16,11 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 *rm* _file_: Deletes _file_ from the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *rm me.txt*
 
+*size* _file_: Displays size of _file_ in bytes.
+* Ex: *size LOG00004.txt*
+* Output: *11*
+
+
 <h3>Directory Manipulation</h3>
 
 *ls*: Shows the content of the current directory. Wild cards are supported starting in version 1.2.
@@ -29,6 +34,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 
 *cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
 * Ex: *cd ..*
+
 
 <h3>Viewing Files</h3>
 
@@ -54,6 +60,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 *baud*: Brings up a system menu to select a baud rate. *9600 8N1 is the default*. You will be able to select either *2400*, *9600*, *57600*, and *115200* bit per second baud rates. Additional baud rates are achievable but these are the most common baud rates IMO, so that's all I've added. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
 
 Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to *9600bps*.
+
 
 <h3>Low Level Commands</h3>
 
