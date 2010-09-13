@@ -3,12 +3,14 @@ Before you get started, ask yourself, do I want "version 1":http://github.com/ns
 *Version 1*:
 * Is currently the most stable
 * Works with cards up to 2GB
+* Works only with FAT16
 * Doesn't drop characters at 57600
 * Requires these instructions and steps to update the firmware
 
-<b>Version 2</b>:
+*Version 2*:
 * Known to be buggy
 * Works with cards up to 8GB
+* Works automagically with SD, SDHC, FAT16 and FAT32
 * Drops characters at 57600
 * Easy to update firmware through Arduino, loading as a sketch
 * The Arduino IDE makes it much easier for folks to make changes
