@@ -8,6 +8,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *I just want to use it* : Just power up OpenLog and by default (in v1.1 and above) OpenLog will log any serial text thrown at it. No commands, no configuration required. Just power up and go!
 
+*I don't know what baud rate I put it into*: ("RTFM":http://wiki.github.com/nseidle/OpenLog/command-set) If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND  jumper. OpenLog is now reset to 9600bps.
+
 *What are the commands I can use?* : The command set is available "here":http://wiki.github.com/nseidle/OpenLog/command-set. You can find the datasheet "here":http://wiki.github.com/nseidle/OpenLog/datasheet.
 
 *Known Issues* : Please see the "Issues":http://github.com/nseidle/OpenLog/issues tab up above.
