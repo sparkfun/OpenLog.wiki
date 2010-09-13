@@ -1,5 +1,7 @@
 Remember, the list of available commands can be brought up by typing '?'.
 
+Upon power up, OpenLog will output '*12>*' at which time you can enter a command followed by a carriage return (ASCII 13 also known as the 'Enter' key on the keyboard). OpenLog will output a '*>*' any time it is ready for a new command.
+
 <h3>Basic Commands</h3>
 
 *new* _file_: Creates a new file (named _file_ ) in the current directory. 
