@@ -6,6 +6,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 * During power up, you will see '12>'. '1' indicates the serial connection is established. '2' indicates	the SD card has been successfully initialized. '>' indicates OpenLog is ready to receive commands.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
+!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
+
 <h3>Connections</h3>
 * *GRN*: Reset pin and connects to the *GRN* pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
 * *RXI*: Serial input into OpenLog.
