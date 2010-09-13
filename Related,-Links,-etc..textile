@@ -1,0 +1,9 @@
+This is the place for links to similar projects, other things to do with OpenLog, code samples, hints, and anything else that doesn't go on another page and is too small to make a completely new one.
+<hr>
+FAT32 bootstrap proof of concept.  Read fixed name file out serial port in just over 2K with the libc housekeeping.
+Archive:
+http://www.zdez.org/booter-0.1.zip 
+Explanation:
+http://harleyhacking.blogspot.com/2010/01/fatmel32-bootstrapping.html
+(I'm working on a ex-nihilo FAT32 + SDHC card filesystem there, other posts might be of interest - TZ)
+<hr>
