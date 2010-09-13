@@ -68,16 +68,20 @@ OpenLog has two onboard LEDs. STAT1 will blink with an error code if something i
 
 The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
-*What is the limit on the number of files I can create in the root directory?* Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. When you approach 300, OpenLog can take multiple seconds to create a new file and start to log.
-*What is the limit of sub-directories I can create?* Unknown at this time
+*What is the limit on the number of files I can create in the root directory?* 
+Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. When you approach 300, OpenLog can take multiple seconds to create a new file and start to log.
 
-Example Arduino Code: The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
-@Serial.begin(9600); //9600bps is default for OpenLog
-@Serial.println("123");
-will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/nseidle/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde
+*What is the limit of sub-directories I can create?* 
+Unknown at this time
 
-Example C Code: You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
+*Example Arduino Code:* 
+The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
+@Serial.begin(9600); //9600bps is default for OpenLog@
+@Serial.println("123");@
+will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/nseidle/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde.
 
+*Example C Code:* 
+You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
 
 *How do I attach a "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 board to OpenLog for configuring and bootloading?*
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
@@ -88,12 +92,15 @@ Note that these images are not to scale. The FTDI board is exactly the width of 
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-to-FTDI-Basic.jpg!
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
-A live shot in a bread board or using Fritzing would rock.
+A picture showing OpenLog in a bread board or a clean diagram using Fritzing would rock. If you can create some of these images, it would help out a lot. Please help!
 
 But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, configure, and quickly bootload new firmware onto OpenLog.
 
 *Why in the world did you do mess up TX and RX like that?*
 Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer - instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220
+
+*How do I upgrade the firmware on OpenLog?* 
+See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
 
 *How do I compile OpenLog?*
 OpenLog is compiled with "WinAVR":http://winavr.sourceforge.net/ but should be compatible with any platform that support the ATmega328. I will assume you are using WinAVR. 
