@@ -1,0 +1,12 @@
+* Eagle Schematic and PCB
+* Schematic PDF
+
+All files are released under the "Creative Commons Attribution Share-Alike 3.0":http://creativecommons.org/licenses/by-sa/3.0 license. You can go crazy with the design, even sell your product based on our design but we ask that you maintain attribution on both Schematic and PCB.
+
+Acceptable attributions:
+* "Original Design by SparkFun" on PCB in silk no smaller than 0.04" sized text.
+* "Design by: N. Seidle" text on 1st page of Schematic no smaller than 0.07" sized text.
+or
+* "Design by: SparkFun" text on 1st page of Schematic no smaller than 0.07" sized text.
+
+Please do not use the SparkFun logo on a PCB that is not produced by SparkFun Inc.
