@@ -37,7 +37,10 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 * Output: *Accel*
 
 *cat* _file_: Writes the contents of a file in hex to the screen for viewing. This is sometimes helpful to see that a file is recording correctly without having to pull the SD card and view the file on a computer.
-* Ex: *cat record1.txt*
+* Ex: *cat LOG00004.txt*
+* Output: 
+          *00000000: 41 63 63 65 6c 3a 20 31*
+          *00000008: 32 32 0d*
 
 
 <h3>System Settings</h3>
