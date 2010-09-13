@@ -10,3 +10,5 @@ or
 * "Design by: SparkFun" text on 1st page of Schematic no smaller than 0.07" sized text.
 
 Please do not use the SparkFun logo on a PCB that is not produced by SparkFun Inc.
+
+Eagle PCB can be found "here":http://www.cadsoftusa.com/index.htm.
