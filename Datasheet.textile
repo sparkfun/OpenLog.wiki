@@ -33,7 +33,7 @@ STAT2 LED is sitting on PB5 (Arduino D13)
 
 Note: During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26).
 
-
+<h3>Dimensions</h3>
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
 
 
