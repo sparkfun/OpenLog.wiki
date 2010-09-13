@@ -4,9 +4,9 @@
 
 OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The ATmega328 is able to talk to high capacity (larger than 2GB) SD cards (but requires a recompile and reflash). The whole purpose of this logger was to create a logger that just powered up and worked. OpenLog ships with the standard (stk500v1) serial bootloader so you can load new firmware with a simple serial connection.
 
-*I miss a regular openLog Forum ?
+*I miss a regular openLog Forum ?*
 
-*Were are the specification of the pins for use in the arduino software ?
+*Were are the specification of the pins for use in the arduino software ?*
 
 *I just want it to work* : Go to the "product page":http://www.sparkfun.com/commerce/product_info.php?products_id=9530 and buy OpenLog. We pre-program the device with latest firmware.
 
