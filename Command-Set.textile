@@ -13,23 +13,27 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 *write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
 * Ex: *write trigger_logs.f17 516*
 
-*rm* _file_: Deletes _file_ from the current directory.
+*rm* _file_: Deletes _file_ from the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *rm me.txt*
-
 
 <h3>Directory Manipulation</h3>
 
-*ls*: Shows the content of the current directory
+*ls*: Shows the content of the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *ls*
 
 *md* _directory_: Creates a sub directory in the current directory.
 * Ex: *md july_14*
 
-*cd _directory_: Change to a sub directory
+*cd* _directory_: Change to a sub directory
 * Ex: *cd day_22*
 
 *cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
 * Ex: *cd ..*
+
+<h3>Viewing Files</h3>
+
+*read* _file_ <start> length: (New in v1.2) Outputs the contents of a file in visible form of a _file_ starting from <start> and going to length.
+* Ex: *read*
 
 <h3>System Settings</h3>
 
