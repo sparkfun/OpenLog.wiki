@@ -6,6 +6,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 ** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
 ** '*>*' indicates OpenLog is ready to receive commands.
 * Type ? at the '>' prompt to bring up a list of supported commands.
+* If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) will exit logging mode and enter command mode.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
