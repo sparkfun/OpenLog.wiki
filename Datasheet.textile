@@ -6,7 +6,16 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 * During power up, you will see '12>'. '1' indicates the serial connection is established. '2' indicates	the SD card has been successfully initialized. '>' indicates OpenLog is ready to receive commands.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
-*Features:*
+<h3>Connections</h3>
+* *GRN*: Reset pin and connects to the *GRN* pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
+* *RXI*: Serial input into OpenLog.
+* *TXO*: Serial output from OpenLog.
+* *VCC*: 3.3V to 12V input. We recommend 3.3V to 5V. 
+* *GND*: Ground
+* *BLK*: This pin is connected to GND. Connect this pin to *BLK* on the Arduino Pro Mini.
+
+
+<h3>Features</h3>
 * Supports creating a new file or directory up to 16 characters including the '.' and extension. "123456789012.txt" is the longest name. Any longer and the module will re-initialize as if there was a variable sizeof error.
 * Capital letters, white space, and other characters are supported ("Hi there#$_.txt").
 * Recording constant 115200bps datastreams are supported. Throw it everything you've got!
@@ -22,8 +31,10 @@ SD vs HCSD configuration is found in sd_raw_config.h - Currently only 512MB, 1GB
 STAT1 LED is sitting on PD5 (Arduino D5)
 STAT2 LED is sitting on PB5 (Arduino D13)
 
-*Power requirements:*
-* Input voltage on VCC can be 3.3 to 12V. Input voltage on RX-I pin must not exceed 6V. Output voltage on TX-O pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
+<h3>Power</h3>
+Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exceed 6V. Output voltage on *TXO* pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
+
+OpenLog has reverse power protection. The Micrel voltage regulator can take some serious abuse (reverse power applied, over current shut down, over voltage protection). All parts are static sensitive, but the ATmega328 and Micrel regulator have built-in static protection.
 
 *Current consumption:*
 * 8mA Idle
