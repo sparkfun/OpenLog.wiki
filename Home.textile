@@ -16,6 +16,8 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *I've got an OpenLog but it seems to have an older version of firmware. How do I get the latest features?* : See "How to upgrade the firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware.
 
+*Where do I find what version of firmware my OpenLog has?* : From the command prompt type '*?*'. This will bring up the help menu. The firmware version is displayed at the top of the menu.
+
 *So what is this place?* : This is the where the firmware is hosted so that users can download, modify, and give back improvements to the firmware.
 
 *How can I help?* : 
