@@ -1,20 +1,22 @@
 Remember, the list of available commands can be brought up by typing '?'.
 
-Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG###.txt. Press Ctrl+z three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '*>*' (greater than) sign. You can then enter the following commands:
+Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '*>*' (greater than) sign. You can then enter the following commands:
 
 <h3>Basic Commands</h3>
 
 *new* _file_: Creates a new file (named _file_ ) in the current directory. 
-* Ex: *new test_file.txt*
+* Ex: *new file1.txt*
 
 *append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt.
-* Ex: *append trash-temps.csv*
+* Ex: *append newfile.csv*
 
 *write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
 * Ex: *write trigger_logs.f17 516*
 
 *rm* _file_: Deletes _file_ from the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *rm me.txt*
+** In v2.4 and above: You can remove directories and any files that may be contained in them.
+** Ex: *rm -rf mydirectory*
 
 *size* _file_: Displays size of _file_ in bytes.
 * Ex: *size LOG00004.txt*
