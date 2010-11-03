@@ -2,6 +2,7 @@ Remember, the list of available commands can be brought up by typing '?'.
 
 Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '*>*' (greater than) sign. You can then enter the following commands:
 
+
 <h3>Basic Commands</h3>
 
 *new* _file_: Creates a new file (named _file_ ) in the current directory. 
@@ -37,6 +38,11 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 *cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
 * Ex: *cd ..*
 
+*rm* _directory_: Remove a sub directory
+
+    * Ex: *rm temps*
+    * Note that the directory must be empty for this command to work. To remove a directory with files in it, use the *rm -rf temps* command.
+
 
 <h3>Viewing Files</h3>
 
@@ -55,6 +61,10 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 
 Remember, on version 1.6 and above, system configuration can be done via the *CONFIG.TXT* file.
 
+*baud*: Brings up a system menu to select a baud rate. *9600 8N1 is the default*. You will be able to select either *2400*, *4800*, *9600*, *19200*, *57600*, and *115200* bit per second baud rates. Additional baud rates are achievable but these are the most common baud rates IMO, so that's all I've added. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
+
+Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to *9600bps* with an escape character of 'ctrl+z' pressed three consecutive times.
+
 *set*: Brings up a system menu to select the boot up mode. These settings will occur at the next power-on and are stored in non-volatile EEPROM:
 # *New File Logging* (default) : This mode creates a new file each time OpenLog powers up. OpenLog will transmit '*1*' (UART is alive) then '*2*' (SD card is initialized) then '*<*' (OpenLog is ready to receive data). All data will be recorded to a LOG#####.txt. The ##### number increases every time you power up OpenLog. This number is stored in EEPROM and can be reset from the *set* menu. All received characters are not echoed. You can exit this mode and enter command mode by sending Ctrl+z (ASCII 26). All buffered data will be stored. 
 *Note:* If too many logs have been created (65533 logs is max), OpenLog will output error '*!Too many logs:1!*', then exit this mode, then it will drop to Command Prompt. If you are parsing OpenLog output, look for '*12<*' before sending serial strings. If you see '*12!*Too many logs...' instead, you know there has been an error.
@@ -67,10 +77,6 @@ Remember, on version 1.6 and above, system configuration can be done via the *CO
 *Escape characters explained:*
 Original OpenLog firmware (versions v1.5 and below) required you to press ctrl+z to enter command mode. What we found was that many users had OpenLog attached to the TX pin on an Arduino. When you hit the 'Upload' button in the Arduino IDE, serial characters start flowing to the Arduino board in rapid succession - the Arduino is reprogramming! The problem is that there is a strong chance that one of these reprogramming characters will be ctrl+z (ASCII 26) causing OpenLog (who is diligently logging all these crazy characters as it 'listens' to the TX pin) to drop to command mode. Now when you go to run your sketch, OpenLog is not responding? That's because it's sitting in command mode. Firmware v1.51 and above fixes this issue by setting the escape sequence to three ctrl+z characters. You have to hit ctrl+z _three_ times to get it to drop to command mode. During a bootload of an Arduino, it is highly unlikely (but still possible) to see three such characters stream by. Both the type of escape character and the number of required escape characters are user configurable. '*$$$*' is a common configuration string for old AT systems. We decided to stick with ctrl+z because that's what we've been using since the beginning. *Remember:* if things get out of hand and you forget what escape character you've set, or how many you need to hit, you can always do an emergency reset by holding the RX pin to ground during a power up. This will cause OpenLog to default to 9600bps, with escape character of ctrl+z sent three times.
 
-*baud*: Brings up a system menu to select a baud rate. *9600 8N1 is the default*. You will be able to select either *2400*, *4800*, *9600*, *19200*, *57600*, and *115200* bit per second baud rates. Additional baud rates are achievable but these are the most common baud rates IMO, so that's all I've added. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
-
-Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to *9600bps* with an escape character of 'ctrl+z' pressed three consecutive times.
-
 
 <h3>Low Level Commands</h3>
 
@@ -80,7 +86,6 @@ Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety 
 
 *sync*: Synchronize, or write the current contents of the buffer to the SD card. This command is useful if you have less than 512 characters in the buffer and want to have them committed to the SD card.
 
-*disk*: Shows card manufacturer, status, file system capacity and free storage space.
 
 <h3>Configuring OpenLog via a File</h3>
 
