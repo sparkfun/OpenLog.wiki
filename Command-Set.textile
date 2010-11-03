@@ -11,7 +11,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 * Ex: *append newfile.csv*
 
 *write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
-* Ex: *write trigger_logs.f17 516*
+* Ex: *write logs.f17 516*
 
 *rm* _file_: Deletes _file_ from the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *rm me.txt*
