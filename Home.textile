@@ -33,3 +33,10 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 One of the main reasons we created OpenLog was because we saw microSD cards (we call them SD cards from now on) dropping in price and increasing in size. NewEgg "currently has":http://www.newegg.com/Product/ProductList.aspx?Submit=ENE&N=2010170068%201053131144&bop=And&ActiveSearchResult=True&Page=2 8GB cards for ~$16. This is phenomenally cheap, but any card larger than 2GB requires SDHC support to be enabled and to actually go beyond 2G in one partition requires FAT32 support from the logger. Note FAT16 with SDHC is not stable in the current version.  As SD cards continue along this trend, FAT16 compatible cards are increasingly hard to find. Roland Riegel has written support for FAT32 but it is not yet functional on the OpenLog.
 
 Please help us with the documentation! We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing "issues":http://github.com/nseidle/OpenLog/issues, recommending code improvements, or add to the documentation.
+
+OpenLog Wiki Pages:
+    * [[Command Set]]
+    * [[Datasheet]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
+    * [[Logger Comparison]]
