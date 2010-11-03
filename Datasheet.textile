@@ -105,7 +105,42 @@ Most of the data logging projects (such as logging the temperature of your compo
 See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
 
 *How do I compile OpenLog?*
-OpenLog is compiled with "WinAVR":http://winavr.sourceforge.net/ but should be compatible with any platform that support the ATmega328. I will assume you are using WinAVR. 
+
+Before you get started, ask yourself, do I want "version 1":http://github.com/nseidle/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex or "version 2":http://github.com/nseidle/OpenLog/tree/master/OpenLog_v2/ of OpenLog firmware? 
+
+*Version 1*:
+* Is stable
+* Works with cards up to 2GB
+* Works only with FAT16
+* Doesn't drop characters at 57600
+* Requires these instructions and steps to update the firmware
+
+*Version 2*:
+* Is currently stable, but we're always adding things that may break it.
+* Works with cards up to 16GB
+* Works automagically with SD, SDHC, FAT16 and FAT32
+* May drop characters at 115200bps and 57600bps
+* Easy to update firmware through Arduino, loading as a sketch, but requires special changes to Arduino installation
+* The Arduino IDE makes it much easier for folks to make changes
+
+*Compile Version 2*
+The following instructions are for loading v2.4 of the firmware (the current version) onto an OpenLog. For OpenLog to work under Arduino, we have to remove the normal serial interrupt that Serial.available() uses and replace it with our own RX interrupt vector in the main sketch.
+
+To compile OpenLog you will need to install a fresh copy of Arduino somewhere. I recommend *C:\arduino-OpenLog\* so that you don't confuse the installs. Once you've unzipped all the Arduino files to *C:\arduino-OpenLog\*, replace the file located here:
+* C:\arduino-OpenLog\hardware\arduino\cores\arduino\HardwareSerial.cpp
+
+with the HardwareSerial.cpp that you got when you did the github pull.
+
+Now open Arduino.exe from this new *C:\arduino-OpenLog\* directory. Open the OpenLog_v2 sketch from the Arduino IDE. Make any changes you'd like. Now simply compile and upload under the Arduino IDE.
+
+Remember, compiling normal Sketches (non-OpenLog firmware) using this special version of Arduino will drive you mad because the serial interrupts will not work. I use two different icons on my desktop to differentiate between the two (_Arduino 0021_ and _Arduino OpenLog_).
+
+Remember, you will need to swap TX and RX to upload from a normal FTDI Basic board.
+
+*Compile Version 1*
+The following instructions are for loading v1.61 of the firmware (the older version) onto an OpenLog:
+
+OpenLog version 1 is compiled with "WinAVR":http://winavr.sourceforge.net/ but should be compatible with any platform that support the ATmega328. I will assume you are using WinAVR. 
 
 !http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Compile.jpg!
 
