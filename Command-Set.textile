@@ -47,12 +47,15 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 <h3>Viewing Files</h3>
 
 *read* _file_ +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a _file_ starting from +start+ and going to length. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off any of the arguments.
-* Ex: *read LOG00004.txt 0 5*
+* Ex: *read LOG00004.TXT 0 5*
 * Output: *Accel*
-* Ex: *read LOG00004.txt*
+* Ex: *read LOG00004.TXT*
 * Output: *Accelerometer X=12 Y=215 Z=317*
-* Ex: *read LOG00004.txt 0 5 2*
-* Output: *41 63 63 65 6C*
+* Ex: *read LOG00004.TXT 1 5 2*
+* Output: *63 63 65 6C*
+* Ex: *read LOG00137.TXT 0 50 3*
+* Output: *André--
+       -þ Extended Character Test* (note that printing option RAW will depend on how your terminal will handle the extended characters)
 
 *cat* _file_: Writes the contents of a file in hex to the screen for viewing. This is sometimes helpful to see that a file is recording correctly without having to pull the SD card and view the file on a computer.
 * Ex: *cat LOG00004.txt*
