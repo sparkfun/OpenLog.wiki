@@ -2,6 +2,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 <h3>The Basics</h3>
 * OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 4800, 9600, 19200, 57600, and 115200bps. We recommend you attach a serial connection to reconfigure the unit to work at a different serial speed, but you should be able to do it in software.
+* The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using windows to format your card. If using Linux, be sure to create a DOS filesystem after formatting the card.
 * During power up, you will see *12>* or *12<*. *1* indicates the serial connection is established. *2* indicates the SD card has been successfully initialized. 
 ** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
 ** '*>*' indicates OpenLog is ready to receive commands.
