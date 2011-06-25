@@ -8,7 +8,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the l
 *new* _file_: Creates a new file (named _file_ ) in the current directory. 
 * Ex: *new file1.txt*
 
-*append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt.
+*append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt. If the file does not exist it will be created.
 * Ex: *append newfile.csv*
 
 *write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
