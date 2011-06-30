@@ -4,7 +4,7 @@ As of firmware version 1.6 and above, you no longer need to use a terminal to re
 
 The default config file has one line and  looks like this: *9600,26,3,0* Note that these are regular visible characters (no non-visible or binary values please). Each value is separated by a comma:
 
-* *9600*: The communication baud rate. 9600bps by default. Acceptable values are 2400, 4800, 19200, 57600, 115200.
+* *9600*: The communication baud rate. 9600bps by default. Acceptable values are 2400, 4800, 19200, 38400, 57600, 115200.
 * *26*: The "ASCII":http://www.asciitable.com/ value (in decimal form) for the escape character. 26 is ctrl+z. 36 is '$'. 
 * *3*: The number of escape characters required. By default it is three so you must hit ctrl+z three time to drop to command mode.
 * *0*: System mode. OpenLog starts in newlog mode ('*0*') by default. Acceptable values are 0 = New Log, 1 = Sequential Log, or 2 = Command mode.
