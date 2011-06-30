@@ -1,7 +1,6 @@
-Remember, the list of available commands can be brought up by typing '?'.
-
 Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '*>*' (greater than) sign. You can then enter the following commands:
 
+Remember, once you're in command mode the list of available commands can be brought up by typing '?'.
 
 <h3>Basic Commands</h3>
 
