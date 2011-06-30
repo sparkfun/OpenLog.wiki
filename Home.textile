@@ -40,3 +40,4 @@ OpenLog Wiki Pages:
     * [[Design Files]]
     * [[Flashing Firmware]]
     * [[Logger Comparison]]
+    * [[Config File]]
