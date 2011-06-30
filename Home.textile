@@ -36,8 +36,8 @@ Please help us with the documentation! We'd like OpenLog to be as easy to use as
 
 OpenLog Wiki Pages:
     * [[Command Set]]
+    * [[Config File]]
     * [[Datasheet]]
     * [[Design Files]]
     * [[Flashing Firmware]]
     * [[Logger Comparison]]
-    * [[Config File]]
