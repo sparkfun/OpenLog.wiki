@@ -122,3 +122,10 @@ If you try to flash your OpenLog and get this error:
 @> Time Taken: 00:00@
 
 In the command above the COM port is *COM18*. On some computers the FTDI COM port will be assigned high numbers that will not work with the avrdude. Open the Device Manager on your Windows machine and find the COM port. Assign another number COM port number less than 10 like COM3 for example. Override the port if already in use but make sure you do not have any other devices connected to it (like a cable plugged in to a COM port).
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Config File]]
+    * [[Datasheet]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
