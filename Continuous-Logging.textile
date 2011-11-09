@@ -35,5 +35,4 @@ Most SD cards have a faster record time than 250ms but you won't know ahead of t
 There are _many_ different types of card manufacturers, relabeled cards, card sizes, and card classes. It's maddening. We always use a regular, generic, 1GB microSD card. It works great for us at 9600bps. If you need higher baud rates you may want to try larger, class 6 and above cards. We cannot guarantee that a faster card will work better - the problem is very spotty and hard to track down.
 
 *Related Issues*
-Here is a list of issues that are related and have been discussed in the past:
-Continuous binary logging data loss : https://github.com/nseidle/OpenLog/issues/62
+Be sure to search the current and past "Issues":https://github.com/nseidle/OpenLog/issues?sort=created&direction=desc&state=open to see if other people have had the same issue.
