@@ -10,7 +10,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
 * For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
 
-!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
+!http://github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
 
 <h3>Connections</h3>
 * *GRN*: Reset pin and connects to the *GRN* pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
@@ -56,7 +56,10 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 *Note:* OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
 
 <h3>Dimensions</h3>
-!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
+
+!http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
+
+!http://github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
 
 <h3>Troubleshooting</h3>
 The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't, make sure your *TXO* and *RXI* pins are connected correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
@@ -89,10 +92,10 @@ You will need to setup your microcontroller to output serial streams at 9600bps 
 *How do I attach a "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 board to OpenLog for configuring and bootloading?*
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
 
-!http://cloud.github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
+!http://github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
 
-!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-to-FTDI-Basic.jpg!
+!http://github.com/downloads/nseidle/OpenLog/OpenLog-to-FTDI-Basic.jpg!
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
 A picture showing OpenLog in a bread board or a clean diagram using Fritzing would rock. If you can create some of these images, it would help out a lot. Please help!
@@ -143,6 +146,6 @@ The following instructions are for loading v1.61 of the firmware (the older vers
 
 OpenLog version 1 is compiled with "WinAVR":http://winavr.sourceforge.net/ but should be compatible with any platform that support the ATmega328. I will assume you are using WinAVR. 
 
-!http://cloud.github.com/downloads/nseidle/OpenLog/OpenLog-Compile.jpg!
+!http://github.com/downloads/nseidle/OpenLog/OpenLog-Compile.jpg!
 
 Download all the files from the "main page":http://github.com/nseidle/OpenLog. Open a command prompt, navigate to the directory that contains OpenLog and type *make all*. You should see GCC complete without errors and create main.hex. This is the file that you will bootload using avrdude and a serial connection. See the *Serial bootloading an Arduino board* section of this "tutorial":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=142 for more information on bootloading.
