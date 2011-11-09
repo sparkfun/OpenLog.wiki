@@ -106,3 +106,10 @@ See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firm
 
 *How do I compile OpenLog?*
 See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Config File]]
+    * [[Datasheet]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
