@@ -105,3 +105,11 @@ If you are using openlog with either the inbuilt serial library, or new software
 As of firmware version 1.6 and above, you no longer need to use a terminal to reconfigure OpenLog. Simply edit the *CONFIG.TXT* file (capitalization is important) and change _9600_ to _57600_ and OpenLog will operate at 57600bps the next time you power it up. This is pretty handy! Rather than hooking up a serial connection and opening up a terminal window, you can now edit many of the settings on OpenLog via an SD card reader and a text editor.
 
 See the "Config File":https://github.com/nseidle/OpenLog/wiki/Config-File page for more information.
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Config File]]
+    * [[Datasheet]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
+    * [[Logger Comparison]]
