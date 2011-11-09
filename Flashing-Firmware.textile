@@ -19,7 +19,7 @@ Most of the data logging projects (such as logging the temperature of your compo
 *Why am I replacing the HardwareSerial.cpp?*
 This is because OpenLog has to receive characters as fast and as cleanly as possible. The HardwareSerial.cpp file controls how the serial receive interrupt is handled. Be sure not to confuse your normal installation of Arduino with this modified form of Arduino only to be used for OpenLog compiling. Compiling regular Sketches using this special version of Arduino will drive you mad because the serial interrupts will not work.
 
-<h3>Instructions for Updating firmware to Version 1</h3>
+<h3>The following are outdated instructions for updating firmware version 1</h3>
 
 Here is the instructions for loading the much older "Version 1":http://github.com/nseidle/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex OpenLog firmware:
 
