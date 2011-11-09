@@ -2,7 +2,7 @@
 There are multiple reports of users having problems with logs containing dropped characters at baud rates above 9600bps. Here are some tips and tricks to get more of your characters logged at higher baud rates.
 
 *Format your card*
-Remember to use a clean card with few or no files on it. A microSD card with 100MB worth of ZIP files or MP3s has a slower response time than an empty card.
+Remember to use a clean card with few or no files on it. A microSD card with 3.1GB worth of ZIP files or MP3s has a slower response time than an empty card.
 
 *Add delays between character writes*
 By adding a small delay between Serial.print() statements you can give OpenLog a chance to record its current buffer. For example:
