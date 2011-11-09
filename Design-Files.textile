@@ -12,3 +12,10 @@ or
 Please do not use the SparkFun logo on a PCB that is not produced by SparkFun Inc.
 
 Eagle PCB can be found "here":http://www.cadsoftusa.com/index.htm.
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Config File]]
+    * [[Datasheet]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
