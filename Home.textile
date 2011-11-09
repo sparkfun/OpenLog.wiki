@@ -34,7 +34,7 @@ One of the main reasons we created OpenLog was because we saw microSD cards (we 
 
 Please help us with the documentation! We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing "issues":http://github.com/nseidle/OpenLog/issues, recommending code improvements, or add to the documentation.
 
-OpenLog Wiki Pages:
+*OpenLog Wiki Pages:*
     * [[Command Set]]
     * [[Config File]]
     * [[Datasheet]]
