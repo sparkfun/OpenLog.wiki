@@ -1,4 +1,16 @@
-Before you get started, ask yourself, do I want "version 1":http://github.com/nseidle/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex or "version 2":http://github.com/nseidle/OpenLog/tree/master/OpenLog_v2/ of OpenLog firmware? 
+<h3>Updating Firmware on OpenLog (Arduino IDE)</h3>
+
+From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE.
+
+*1 Get an FTDI basic and a cross over board
+* Download a new copy of the Arduino IDE into a different directory such as 'c:\arduino-0022-openlog\'
+* Download the OpenLog firmare
+* Compile the firmware
+* Load the code
+
+<h3>Instructions for Updating firmware to Version 1</h3>
+
+Here is the instructions for loading the much older "Version 1":http://github.com/nseidle/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex OpenLog firmware:
 
 *Version 1*:
 * Is currently the most stable
@@ -14,10 +26,6 @@ Before you get started, ask yourself, do I want "version 1":http://github.com/ns
 * Drops characters at 57600
 * Easy to update firmware through Arduino, loading as a sketch
 * The Arduino IDE makes it much easier for folks to make changes
-
-The following instructions are for loading v1.61 of the firmware (the latest version) onto an OpenLog. If you want to try out version 2 of OpenLog, download all the "OpenLog_v2 files":http://github.com/nseidle/OpenLog/tree/master/OpenLog_v2/ and use the Arduino IDE to bootload the new code onto OpenLog. 
-
-<h3>Instructions for Updating firmware to Version 1</h3>
 
 Once you get setup to flash OpenLog, it's so easy and quick, you'll be developing faster than ever before. But it does take some work up front.
 
