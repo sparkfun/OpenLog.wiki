@@ -10,6 +10,9 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *How do I change the baud rate to 57600bps?* : On versions 1.6 and above, the easiest way is by editing the CONFIG.txt and change *9600* in the text file to *57600*. More information is available on the "command set":http://wiki.github.com/nseidle/OpenLog/command-set page. If you have a previous version of the firmware (1.51 and below) you can easily change the baud rate from the *baud* system menu through the "command prompt":http://wiki.github.com/nseidle/OpenLog/command-set.
 
+*I am seeing dropped characters at 57600/115200bps. Why?*
+Please see the "Continuous Logging":https://github.com/nseidle/OpenLog/wiki/Continuous-Logging page.
+
 *I don't know what baud rate I put it into! Help!* : ("RTFM":http://wiki.github.com/nseidle/OpenLog/command-set) If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND  jumper. OpenLog is now reset to 9600bps. The escape command is reset to ctrl+z sent consecutively three times.
 
 *What are the commands I can use?* : The command set is available "here":http://wiki.github.com/nseidle/OpenLog/command-set. You can find the datasheet "here":http://wiki.github.com/nseidle/OpenLog/datasheet.
