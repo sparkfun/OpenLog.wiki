@@ -21,6 +21,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special "pogo-pin jig":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=138 to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
+!http://github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
 <h3>Status LEDs</h3>
 * STAT1 LED is the LED shown above, right of the word OpenLog and is sitting on PD5 (Arduino D5)
 This LED toggles on/off every time a new character is received. This LED helps troubleshoot and indicate serial communication is working.
@@ -37,9 +38,7 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
 
-Please note: The preloaded STK500 serial bootloader is 2k bytes of flash, and begins at 0x7800 (30,720). If the code is larger than 30,719 bytes, you will get verification errors during serial bootloading. *Warning:* some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
-
-SD vs SDHC configuration is found in sd_raw_config.h - Currently only 512MB, 1GB, 2GB, and some 4GB cards work (not yet compatible with SDHC cards).  Merely enabling SDHC in the current versions will cause the code to get very large so it won't fit.  (A parallel project for FAT32 support includes SDHC, fits in the available space and is at http://github.com/tz1/sparkfun - hyperlog and fat32cli are the openlog variants but are not directly compatible).
+Please note: The preloaded STK500 serial bootloader is 2k bytes of flash, and begins at 0x7800 (30,720). If you are modifying the stock OpenLog firmware and the new code is larger than 30,719 bytes, you will get verification errors during serial bootloading. *Warning:* some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
 
 <h3>Power</h3>
 Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exceed 6V. Output voltage on *TXO* pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
@@ -55,9 +54,7 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 *Note:* OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
 
 <h3>Dimensions</h3>
-
 !http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
-
 !http://github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
 
 <h3>Troubleshooting</h3>
@@ -65,16 +62,16 @@ The easiest way to get OpenLog working is with a serial connection to a computer
 
 *I don’t know what baud rate I put it into! Help! :* Emergency reset - aka factory defaults. If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps. After a power up you should see '*12<*'. To get OpenLog into command mode, press ctrl+z three times.
 
-OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115, or the "FT2332 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
+OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9716, or the "FT232 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
 
 OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are two error codes:
 * 3 Blinks: The SD card failed to initialize. You may need to format the card with FAT/FAT16 on a computer.
 * 5 Blinks: OpenLog has changed to a new baud rate and needs to be power cycled.
 
-The Card Detect feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
+The _Card Detect_ feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
 *What is the limit on the number of files I can create in the root directory?* 
-Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. When you approach 300, OpenLog can take multiple seconds to create a new file and start to log.
+Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. As you approach thousands of files OpenLog can take multiple seconds to create a new file and start to log.
 
 *What is the limit of sub-directories I can create?* 
 Unknown at this time
@@ -108,43 +105,4 @@ Most of the data logging projects (such as logging the temperature of your compo
 See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
 
 *How do I compile OpenLog?*
-
-Before you get started, ask yourself, do I want "version 1":http://github.com/nseidle/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex or "version 2":http://github.com/nseidle/OpenLog/tree/master/OpenLog_v2/ of OpenLog firmware? 
-
-*Version 1*:
-* Is stable
-* Works with cards up to 2GB
-* Works only with FAT16
-* Doesn't drop characters at 57600
-* Requires these instructions and steps to update the firmware
-
-*Version 2*:
-* Is currently stable, but we're always adding things that may break it.
-* Works with cards up to 16GB
-* Works automagically with SD, SDHC, FAT16 and FAT32
-* May drop characters at 115200bps and 57600bps
-* Easy to update firmware through Arduino, loading as a sketch, but requires special changes to Arduino installation
-* The Arduino IDE makes it much easier for folks to make changes
-
-*Compile Version 2*
-The following instructions are for loading v2.4 of the firmware (the current version) onto an OpenLog. For OpenLog to work under Arduino, we have to remove the normal serial interrupt that Serial.available() uses and replace it with our own RX interrupt vector in the main sketch.
-
-To compile OpenLog you will need to install a fresh copy of Arduino somewhere. I recommend *C:\arduino-OpenLog\* so that you don't confuse the installs. Once you've unzipped all the Arduino files to *C:\arduino-OpenLog\*, replace the file located here:
-* C:\arduino-OpenLog\hardware\arduino\cores\arduino\HardwareSerial.cpp
-
-with the HardwareSerial.cpp that you got when you did the github pull.
-
-Now open Arduino.exe from this new *C:\arduino-OpenLog\* directory. Open the OpenLog_v2 sketch from the Arduino IDE. Make any changes you'd like. Now simply compile and upload under the Arduino IDE.
-
-Remember, compiling normal Sketches (non-OpenLog firmware) using this special version of Arduino will drive you mad because the serial interrupts will not work. I use two different icons on my desktop to differentiate between the two (_Arduino 0021_ and _Arduino OpenLog_).
-
-Remember, you will need to swap TX and RX to upload from a normal FTDI Basic board.
-
-*Compile Version 1*
-The following instructions are for loading v1.61 of the firmware (the older version) onto an OpenLog:
-
-OpenLog version 1 is compiled with "WinAVR":http://winavr.sourceforge.net/ but should be compatible with any platform that support the ATmega328. I will assume you are using WinAVR. 
-
-!http://github.com/downloads/nseidle/OpenLog/OpenLog-Compile.jpg!
-
-Download all the files from the "main page":http://github.com/nseidle/OpenLog. Open a command prompt, navigate to the directory that contains OpenLog and type *make all*. You should see GCC complete without errors and create main.hex. This is the file that you will bootload using avrdude and a serial connection. See the *Serial bootloading an Arduino board* section of this "tutorial":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=142 for more information on bootloading.
+See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
