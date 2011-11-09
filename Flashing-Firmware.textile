@@ -17,7 +17,7 @@ From time to time there will be new features released for OpenLog. These instruc
 Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer – instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220.
 
 *Why am I replacing the HardwareSerial.cpp?*
-This is because OpenLog has to receive characters as fast and as cleanly as possible. The HardwareSerial.cpp file controls how the serial receive interrupt is handled. Be sure not to confuse your normal installation of Arduino with this modified form of Arduino only to be used for OpenLog compiling. Compiling regular Sketches using this special version of Arduino will drive you mad because the serial interrupts will not work.
+The HardwareSerial.cpp file controls how the serial receive interrupt is handled. OpenLog has to receive characters as fast and as cleanly as possible so OpenLog has its own serial receive interrupt. Be sure not to confuse your normal installation of Arduino with this modified form of Arduino only to be used for OpenLog compiling. Compiling regular Sketches using this special version of Arduino will drive you mad because the serial interrupts will not work.
 
 <h3>The following are outdated instructions for updating firmware version 1</h3>
 
