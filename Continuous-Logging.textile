@@ -4,8 +4,26 @@ There are multiple reports of users having problems with logs containing dropped
 *Format your card*
 Remember to use a clean card with few or no files on it. A microSD card with 100MB worth of ZIP files or MP3s has a slower response time than an empty card.
 
+*Add delays between character writes*
+By adding a small delay between Serial.print() statements you can give OpenLog a chance to record its current buffer. For example:
+<pre><code>Serial.begin(115200);      
+for(int i = 1 ; i < 10 ; i++) {
+    Serial.print(i, DEC);     
+    Serial.println(":abcdefghijklmnopqrstuvwxyz-!#");
+}
+</code></pre>
+May not work because there are a lot of characters being sent right next to each other.
+<pre><code>Serial.begin(115200);      
+for(int i = 1 ; i < 10 ; i++) {
+    Serial.print(i, DEC);     
+    Serial.println(":abcdefghijklmnopqrstuvwxyz-!#");
+    delay(15);
+}
+</code></pre>
+Inserting a small delay of 15ms between large character writes will help OpenLog record without dropping characters.
+
 *This card works but this one doesn't*
-There are so many different types of card manufacturers, and relabeled cards, it's maddening. We always use a regular, generic, 1GB microSD card. It works great for us at 9600bps. If you need higher baud rates you may want to try larger, class 6 and above cards. We cannot guarantee that a faster card will work better - the evidence is very spotty.
+There are so many different types of card manufacturers, relabeled cards, card sizes, and card classes. It's maddening. We always use a regular, generic, 1GB microSD card. It works great for us at 9600bps. If you need higher baud rates you may want to try larger, class 6 and above cards. We cannot guarantee that a faster card will work better - the evidence is very spotty.
 
 *Use 9600 baud*
 OpenLog has a limited amount of RAM (2048 bytes). When you send serial characters to OpenLog these characters get buffered. The SD spec allows an SD card to take up to 250ms to record a data block to flash memory.
