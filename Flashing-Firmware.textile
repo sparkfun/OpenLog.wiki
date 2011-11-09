@@ -2,14 +2,21 @@
 
 From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE.
 
-# Get an FTDI basic and a cross over board
+# Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
 # Download a new copy of the "Arduino IDE version 0022":http://www.arduino.cc/en/Main/software into a different directory than your normal Arduino installation. For example 'c:\arduino-0022-openlog\'
 # Download the OpenLog firmware either directly "here":https://github.com/nseidle/OpenLog/zipball/master or by checking out the repository (more advanced and not necessary for more people)
 # Replace the file located here: C:\arduino-0022-openLog\hardware\arduino\cores\arduino\HardwareSerial.cpp with the HardwareSerial.cpp found in the OpenLog firmware zip file that you just downloaded. More information below.
-# Compile the firmware
-# Load the code
+# Compile the firmware in the special version of Arduino-OpenLog
+# Connecting the FTDI Basic, then the crossover board, then the OpenLog
+# Select the "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" under the Arduino Boards tab
+# Select the right COM port to connect to the FTDI Basic
+# Upload the code
+# High five your nearest neighbor
 
-Why am I replacing the HardwareSerial.cpp?
+*Why do I need a crossover board? aka Why in the world did you do mess up TX and RX like that?*
+Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer – instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220.
+
+*Why am I replacing the HardwareSerial.cpp?*
 This is because OpenLog has to receive characters as fast and as cleanly as possible. The HardwareSerial.cpp file controls how the serial receive interrupt is handled. Be sure not to confuse your normal installation of Arduino with this modified form of Arduino only to be used for OpenLog compiling. Compiling regular Sketches using this special version of Arduino will drive you mad because the serial interrupts will not work.
 
 <h3>Instructions for Updating firmware to Version 1</h3>
