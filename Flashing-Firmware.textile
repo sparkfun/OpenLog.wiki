@@ -1,9 +1,9 @@
 <h3>Updating Firmware on OpenLog (Arduino IDE)</h3>
 
-From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE.
+From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE. Note that Arduino v1.0 is not yet supported.
 
 # Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
-# Download a new copy of the "Arduino IDE version 0022":http://www.arduino.cc/en/Main/software into a different directory than your normal Arduino installation. For example 'c:\arduino-0022-openlog\'
+# Download a new copy of the "Arduino IDE version 0022":http://www.arduino.cc/en/Main/software into a different directory than your normal Arduino installation. For example 'c:\arduino-0022-openlog\'. Note that Arduino v1.0 is not yet supported. Please use v0022.
 # Download the OpenLog firmware either directly "here":https://github.com/nseidle/OpenLog/zipball/master or by checking out the repository (more advanced and not necessary for more people)
 # Replace the file located here: C:\arduino-0022-openLog\hardware\arduino\cores\arduino\HardwareSerial.cpp with the HardwareSerial.cpp found in the OpenLog firmware zip file that you just downloaded. More information below.
 # Compile the firmware in the special version of Arduino-OpenLog
