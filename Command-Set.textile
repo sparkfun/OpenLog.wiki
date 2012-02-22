@@ -109,6 +109,7 @@ See the "Config File":https://github.com/nseidle/OpenLog/wiki/Config-File page f
 *OpenLog Wiki Pages:*
     * [[Command Set]]
     * [[Datasheet]]
+    * [[Example Code]]
     * [[Continuous Logging]] 
     * [[Config File]]
     * [[Design Files]]
