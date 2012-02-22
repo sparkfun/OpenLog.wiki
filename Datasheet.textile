@@ -109,7 +109,10 @@ See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firm
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
-    * [[Config File]]
     * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
     * [[Design Files]]
     * [[Flashing Firmware]]
+    * [[Logger Comparison]]
