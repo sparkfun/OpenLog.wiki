@@ -15,7 +15,10 @@ Eagle PCB can be found "here":http://www.cadsoftusa.com/index.htm.
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
-    * [[Config File]]
     * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
     * [[Design Files]]
     * [[Flashing Firmware]]
+    * [[Logger Comparison]]
