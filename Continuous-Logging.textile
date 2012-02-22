@@ -36,3 +36,13 @@ There are _many_ different types of card manufacturers, relabeled cards, card si
 
 *Related Issues*
 Be sure to search the current and past "Issues":https://github.com/nseidle/OpenLog/issues?sort=created&direction=desc&state=open to see if other people have had the same issue.
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
+    * [[Logger Comparison]]
