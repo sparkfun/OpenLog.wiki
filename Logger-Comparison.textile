@@ -51,3 +51,13 @@ There are various SD shields for the Arduino including SparkFun's "microSD Shiel
 !http://static.sparkfun.com/images/products/09459-01_i_ma.jpg!
 
 Yes, it can be reprogrammed to work similarly to OpenLog.  It doesn't come with the arduino bootloader, and the crystal is slightly different, and you have one big RGB LED instead of two tiny greens, but you also have more pins to play with and can talk to more "standard" baud rates - 921600, 460800, 230400, 115200 (much more exact).
+
+*OpenLog Wiki Pages:*
+    * [[Command Set]]
+    * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
+    * [[Design Files]]
+    * [[Flashing Firmware]]
+    * [[Logger Comparison]]
