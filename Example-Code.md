@@ -1,4 +1,6 @@
-Running into problems? Need some example code to get you started? Have a look at these example Arduino v1.0 sketches.
+### Running into problems? 
+
+Need some example code to get you started? Have a look at these example Arduino v1.0 sketches.
 
 [OpenLog_Test_Sketch](https://github.com/nseidle/OpenLog/blob/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.ino) shows how to send large amounts of data and changing variables from an Arduino to OpenLog.
 
