@@ -1,4 +1,4 @@
-### Running into problems? 
+<h3>Running into problems? </h3>
 
 Need some example code to get you started? Have a look at these example Arduino v1.0 sketches.
 
