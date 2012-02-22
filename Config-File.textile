@@ -22,7 +22,10 @@ Remember, if you get OpenLog stuck into an unknown baudrate, there is a safety m
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
-    * [[Config File]]
     * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
     * [[Design Files]]
     * [[Flashing Firmware]]
+    * [[Logger Comparison]]
