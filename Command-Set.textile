@@ -108,8 +108,9 @@ See the "Config File":https://github.com/nseidle/OpenLog/wiki/Config-File page f
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
-    * [[Config File]]
     * [[Datasheet]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
     * [[Design Files]]
     * [[Flashing Firmware]]
     * [[Logger Comparison]]
