@@ -6,6 +6,8 @@ Need some example code to get you started? Have a look at these example Arduino 
 
 "OpenLog_CommandTest":https://github.com/nseidle/OpenLog/blob/master/OpenLog_CommandTest/OpenLog_CommandTest.ino will reset the OpenLog and send the commands to create a file called nate519.txt. This is useful if you need low level command control of the OpenLog (creating new files for example).
 
+"OpenLog_ReadExample":https://github.com/nseidle/OpenLog/blob/master/OpenLog_ReadExample/OpenLog_ReadExample.ino shows how to create a random file on OpenLog, write some text and variables to it, then read it back to the terminal.
+
 *OpenLog Wiki Pages:*
     * [[Command Set]]
     * [[Datasheet]]
