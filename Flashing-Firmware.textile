@@ -125,7 +125,10 @@ In the command above the COM port is *COM18*. On some computers the FTDI COM por
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
-    * [[Config File]]
     * [[Datasheet]]
+    * [[Example Code]]
+    * [[Continuous Logging]] 
+    * [[Config File]]
     * [[Design Files]]
     * [[Flashing Firmware]]
+    * [[Logger Comparison]]
