@@ -1,0 +1,3 @@
+Running into problems? Need some example code to get you started? Have a look at these example Arduino v1.0 sketches.
+
+[OpenLog_CommandTest](https://github.com/nseidle/OpenLog/blob/master/OpenLog_CommandTest/OpenLog_CommandTest.ino) will reset the OpenLog and send the commands to create a file called nate519.txt. This is useful if you need low level command control of the OpenLog (creating new files for example).
