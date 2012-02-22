@@ -1,4 +1,4 @@
-<h3>OpenLog - Open source data logging</h4>
+<h3>OpenLog - Open source data logging</h3>
 
 !http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
 
