@@ -31,7 +31,7 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 <h3>Features</h3>
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
 * Supports *2400*, *4800*, *9600*, *19200*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
-* Supports 8.3 file names "12345678.123" is the longest name.
+* Supports 8.3 file names. "12345678.123" is the longest name.
 * All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
 * Recording constant 115200bps datastreams are supported. Throw it everything you've got!
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
