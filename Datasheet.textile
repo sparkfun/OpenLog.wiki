@@ -31,8 +31,8 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 <h3>Features</h3>
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
 * Supports *2400*, *4800*, *9600*, *19200*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
-* Supports creating a new file or directory up to 16 characters including the '.' and extension. "123456789012.txt" is the longest name. Any longer and the module will re-initialize as if there was a variable sizeof error.
-* Capital letters, white space, and other characters are supported ("Hi there#$_.txt").
+* Supports 8.3 file names "12345678.123" is the longest name.
+* All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
 * Recording constant 115200bps datastreams are supported. Throw it everything you've got!
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
