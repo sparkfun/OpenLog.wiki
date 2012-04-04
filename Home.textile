@@ -8,18 +8,18 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. The A
 
 *I just want to use it* : Just power up OpenLog and by default (in v1.1 and above) OpenLog will log any serial text thrown at it. No commands, no configuration required. Just power up and go!
 
-*How do I change the baud rate to 57600bps?* : On versions 1.6 and above, the easiest way is by editing the CONFIG.txt and change *9600* in the text file to *57600*. More information is available on the "command set":http://wiki.github.com/nseidle/OpenLog/command-set page. If you have a previous version of the firmware (1.51 and below) you can easily change the baud rate from the *baud* system menu through the "command prompt":http://wiki.github.com/nseidle/OpenLog/command-set.
+*How do I change the baud rate to 57600bps?* : On versions 1.6 and above, the easiest way is by editing the CONFIG.txt and change *9600* in the text file to *57600*. More information is available on the "command set":http://wiki.github.com/sparkfun/OpenLog/command-set page. If you have a previous version of the firmware (1.51 and below) you can easily change the baud rate from the *baud* system menu through the "command prompt":http://wiki.github.com/sparkfun/OpenLog/command-set.
 
 *I am seeing dropped characters at 57600/115200bps. Why?*
-Please see the "Continuous Logging":https://github.com/nseidle/OpenLog/wiki/Continuous-Logging page.
+Please see the "Continuous Logging":https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging page.
 
-*I don't know what baud rate I put it into! Help!* : ("RTFM":http://wiki.github.com/nseidle/OpenLog/command-set) If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND  jumper. OpenLog is now reset to 9600bps. The escape command is reset to ctrl+z sent consecutively three times.
+*I don't know what baud rate I put it into! Help!* : ("RTFM":http://wiki.github.com/sparkfun/OpenLog/command-set) If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND  jumper. OpenLog is now reset to 9600bps. The escape command is reset to ctrl+z sent consecutively three times.
 
-*What are the commands I can use?* : The command set is available "here":http://wiki.github.com/nseidle/OpenLog/command-set. You can find the datasheet "here":http://wiki.github.com/nseidle/OpenLog/datasheet.
+*What are the commands I can use?* : The command set is available "here":http://wiki.github.com/sparkfun/OpenLog/command-set. You can find the datasheet "here":http://wiki.github.com/sparkfun/OpenLog/datasheet.
 
-*Known Issues* : Please see the "Issues":http://github.com/nseidle/OpenLog/issues tab up above.
+*Known Issues* : Please see the "Issues":http://github.com/sparkfun/OpenLog/issues tab up above.
 
-*I've got an OpenLog but it seems to have an older version of firmware. How do I get the latest features?* : See "How to upgrade the firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware.
+*I've got an OpenLog but it seems to have an older version of firmware. How do I get the latest features?* : See "How to upgrade the firmware":http://wiki.github.com/sparkfun/OpenLog/flashing-firmware.
 
 *Where do I find what version of firmware my OpenLog has?* : From the command prompt type '*?*'. This will bring up the help menu. The firmware version is displayed at the top of the menu.
 
@@ -35,7 +35,7 @@ Please see the "Continuous Logging":https://github.com/nseidle/OpenLog/wiki/Cont
 
 One of the main reasons we created OpenLog was because we saw microSD cards (we call them SD cards from now on) dropping in price and increasing in size. NewEgg "currently has":http://www.newegg.com/Product/ProductList.aspx?Submit=ENE&N=100007962%20600006209&IsNodeId=1&bop=And&Order=PRICE&PageSize=20 8GB cards for ~$16. This is phenomenally cheap, but any card larger than 2GB requires SDHC support to be enabled and to actually go beyond 2G in one partition requires FAT32 support from the logger. Both FAT16 and FAT32 are automatically supported on OpenLog so you can use very large cards (4, 8, and 16GB cards have been tested).
 
-Please help us with the documentation! We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing "issues":http://github.com/nseidle/OpenLog/issues, recommending code improvements, or add to the documentation.
+Please help us with the documentation! We'd like OpenLog to be as easy to use as possible. If you're familiar with how OpenLog works, help us by contributing "issues":http://github.com/sparkfun/OpenLog/issues, recommending code improvements, or add to the documentation.
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
