@@ -55,7 +55,7 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 
 <h3>Dimensions</h3>
 !http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
-!http://github.com/downloads/nseidle/OpenLog/OpenLog-Dimensional.jpg!
+!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg!
 
 <h3>Troubleshooting</h3>
 The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't, make sure your *TXO* and *RXI* pins are connected correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
@@ -80,7 +80,7 @@ Unknown at this time
 The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
 @Serial.begin(9600); //9600bps is default for OpenLog@
 @Serial.println("123");@
-will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/nseidle/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde.
+will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/sparkfun/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde.
 
 *Example C Code:* 
 You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
@@ -88,10 +88,10 @@ You will need to setup your microcontroller to output serial streams at 9600bps 
 *How do I attach a "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 board to OpenLog for configuring and bootloading?*
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
 
-!http://github.com/downloads/nseidle/OpenLog/FTDI-Connections.jpg!
+!http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg!
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
 
-!http://github.com/downloads/nseidle/OpenLog/OpenLog-to-FTDI-Basic.jpg!
+!http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg!
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
 A picture showing OpenLog in a bread board or a clean diagram using Fritzing would rock. If you can create some of these images, it would help out a lot. Please help!
@@ -102,10 +102,10 @@ But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, conf
 Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer - instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220
 
 *How do I upgrade the firmware on OpenLog?* 
-See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
+See the "Flashing Firmware":http://wiki.github.com/sparkfun/OpenLog/flashing-firmware page for more information.
 
 *How do I compile OpenLog?*
-See the "Flashing Firmware":http://wiki.github.com/nseidle/OpenLog/flashing-firmware page for more information.
+See the "Flashing Firmware":http://wiki.github.com/sparkfun/OpenLog/flashing-firmware page for more information.
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
