@@ -2,15 +2,15 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 <h3>The Basics</h3>
 * OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 4800, 9600, 19200, 57600, and 115200bps. We recommend you modify the "config file":https://github.com/sparkfun/OpenLog/wiki/Config-File to work at a different serial speed, but you can also reconfigure OpenLog via software commands. See the "command example sketch":https://github.com/sparkfun/OpenLog/tree/master/OpenLog_CommandTest for more information.
-* The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using windows to format your card. If using Linux, be sure to "create a DOS filesystem":https://github.com/nseidle/OpenLog/issues/64 after formatting the card.
+* The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using windows to format your card. If using Linux, be sure to "create a DOS filesystem":https://github.com/sparkfun/OpenLog/issues/64 after formatting the card.
 * During power up, you will see *12>* or *12<*. *1* indicates the serial connection is established. *2* indicates the SD card has been successfully initialized. 
 ** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
 ** '*>*' indicates OpenLog is ready to receive commands.
 * Type *?* at the *>* prompt to bring up a list of supported commands.
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
-* For a full list of commands, see the "Command Set":http://wiki.github.com/nseidle/OpenLog/command-set page.
+* For a full list of commands, see the "Command Set":http://wiki.github.com/sparkfun/OpenLog/command-set page.
 
-!http://github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
+!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
 <h3>Connections</h3>
 * *GRN*: Reset pin and connects to the *GRN* pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
 * *RXI*: Serial input into OpenLog.
@@ -21,7 +21,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special "pogo-pin jig":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=138 to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
-!http://github.com/downloads/nseidle/OpenLog/OpenLog-Pinout.jpg!
+!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
 <h3>Status LEDs</h3>
 * STAT1 LED is the LED shown above, right of the word OpenLog and is sitting on PD5 (Arduino D5)
 This LED toggles on/off every time a new character is received. This LED helps troubleshoot and indicate serial communication is working.
