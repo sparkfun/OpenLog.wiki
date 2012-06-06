@@ -1,11 +1,11 @@
 <h3>Updating Firmware on OpenLog v3</h3>
 
-From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an [FTDI Basic](http://www.sparkfun.com/products/9873) and the Arduino IDE (OpenLog v3 now compiles under Arduino v1.0). 
+From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an "FTDI Basic":http://www.sparkfun.com/products/9873 and the "Arduino IDE":http://www.arduino.cc/en/Main/software (OpenLog v3 now compiles under Arduino v1.0). 
 
 There are two pieces of software on the OpenLog: a bootloader and the firmware. 
 
 *Figuring out the right bootloader:*
-All OpenLogs sold during and after March of 2012 have a bootloader that is compatible with the "Arduino Uno" board under the Arduino IDE. All OpenLogs sold prior to March of 2012 have a bootloader that is compatible with the "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" board under the Arduino IDE. 
+All OpenLogs sold during and after March of 2012 have a bootloader that is compatible with the "Arduino Uno" board under the Arduino IDE. All OpenLogs sold prior to March of 2012 have a bootloader that is compatible with the "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" board under the Arduino IDE. If you're not sure, start with "Arduino Uno" - it won't hurt anything.
 
 *Figuring out the right firmware:* 
 All OpenLogs can run the latest version of firmware (and all older versions if you really want to go there). 
