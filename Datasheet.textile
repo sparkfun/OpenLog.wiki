@@ -33,7 +33,7 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 * Supports *2400*, *4800*, *9600*, *19200*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
 * Supports 8.3 file names. "12345678.123" is the longest name.
 * All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
-* Recording constant 115200bps datastreams are supported. Throw it everything you've got!
+* Recording constant 9600bps datastreams are supported. Throw it everything you've got! Higher datarates are supported with "some considerations":https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging.
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
 * Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
