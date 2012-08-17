@@ -23,7 +23,7 @@ for(int i = 1 ; i < 10 ; i++) {
 Inserting a small delay of 15ms between large character writes will help OpenLog record without dropping characters.
 
 *Use 9600 baud*
-OpenLog in based on the ATmega328 and has a limited amount of RAM (2048 bytes). When you send serial characters to OpenLog these characters get buffered. The SD spec allows an SD card to take up to 250ms to record a data block to flash memory.
+OpenLog in based on the ATmega328 and has a limited amount of RAM (2048 bytes). When you send serial characters to OpenLog these characters get buffered. The "SD Group Simplified Specification":https://www.google.com/search?q=SD+Group+Simplified+Specification+V+2.00 allows an SD card to take up to 250ms (section 4.6.2.2 Write) to record a data block to flash memory.
 At 9600bps that is 960 bytes (10 bits per byte) per second. That is 1.04ms per byte. OpenLog currently uses a 512 byte receive buffer so it can buffer about 500ms of characters. This allows OpenLog to successfully receive all characters coming in at 9600bps. As you increase the baud rate, let's see how long our buffer will last:
 * 9600bps = 1.04ms per byte = 532ms before buffer is overrun
 * 57600bps = 0.174ms per byte = 88ms before buffer is overrun 
