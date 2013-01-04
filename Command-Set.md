@@ -1,4 +1,4 @@
-Upon power up, in default 'NewLog' mode, OpenLog will output '**12<**' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z (ASCII 26 decimal) three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '**>**' (greater than) sign. You can then enter the following commands:
+Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z (ASCII 26 decimal) three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a **>** (greater than) sign. You can then enter the following commands:
 
 Remember, once you're in command mode the list of available commands can be brought up by typing '?'.
 
@@ -62,17 +62,27 @@ Remember, once you're in command mode the list of available commands can be brou
 
 ###System Settings###
 
-Remember, on version 1.6 and above, system configuration can be done via the *CONFIG.TXT* file.
+Remember, on version 1.6 and above, system configuration can be done via the **CONFIG.TXT** file.
 
-*echo* <_on/off_>: New in version 2.3. This command allows you to turn on or off echo. This command is not stored in memory and defaults to *echo on* at each power up. By turning echo off, OpenLog will not echo typed text on the command prompt. This is helpful if OpenLog is embedded into a system where the system does not read back the echoed characters. If you are playing with OpenLog via a terminal, you probably want to leave *echo on* so that you can see the text you are sending to OpenLog. _Note_: During an append you will never see the text you are typing. This is because it takes too much system resources to echo back the text that is being received.
+**echo** <*on/off*>: New in version 2.3. This command allows you to turn on or off echo. This command is not stored in memory and defaults to *echo on* at each power up. By turning echo off, OpenLog will not echo typed text on the command prompt. This is helpful if OpenLog is embedded into a system where the system does not read back the echoed characters. If you are playing with OpenLog via a terminal, you probably want to leave *echo on* so that you can see the text you are sending to OpenLog. _Note_: During an append you will never see the text you are typing. This is because it takes too much system resources to echo back the text that is being received.
 
-*verbose* <_on/off_>: New in version 2.3. This command turns on or off verbose error reporting. This command is not stored in memory and defaults to *verbose on* at each power up. By turning off verbose errors, OpenLog will respond with only a '!' if there is an error rather that "unknown command: oodf" (for example). This '!' character is easier for embedded systems to parse than the full error. If you are playing with OpenLog via a terminal, you probably want to leave *verbose on* so that you can see full error messages.
+**verbose** <*on/off*>: New in version 2.3. This command turns on or off verbose error reporting. This command is not stored in memory and defaults to *verbose on* at each power up. By turning off verbose errors, OpenLog will respond with only a '!' if there is an error rather that "unknown command: oodf" (for example). This '!' character is easier for embedded systems to parse than the full error. If you are playing with OpenLog via a terminal, you probably want to leave *verbose on* so that you can see full error messages.
 
-*baud*: Brings up a system menu to select a baud rate. *9600 8N1 is the default*. You will be able to select either *2400*, *4800*, *9600*, *19200*, *57600*, and *115200* bit per second baud rates. Additional baud rates are achievable but these are the most common baud rates IMO, so that's all I've added. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
+**baud**: Brings up a system menu to select a baud rate. **9600 8N1 is the default**. Supported baud rates:
 
-Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to *9600bps* with an escape character of 'ctrl+z' pressed three consecutive times.
+* **2400**
+* **4800**
+* **9600**
+* **19200**
+* **38400**
+* **57600**
+* **115200**
 
-*set*: Brings up a system menu to select the boot up mode. These settings will occur at the next power-on and are stored in non-volatile EEPROM:
+Additional baud rates are achievable but these are the most common baud rates. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
+
+Remember, if you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to **9600bps** with an escape character of 'ctrl+z' pressed three consecutive times.
+
+**set**: Brings up a system menu to select the boot up mode. These settings will occur at the next power-on and are stored in non-volatile EEPROM:
 # *New File Logging* (default) : This mode creates a new file each time OpenLog powers up. OpenLog will transmit '*1*' (UART is alive) then '*2*' (SD card is initialized) then '*<*' (OpenLog is ready to receive data). All data will be recorded to a LOG#####.txt. The ##### number increases every time you power up OpenLog. This number is stored in EEPROM and can be reset from the *set* menu. All received characters are not echoed. You can exit this mode and enter command mode by sending Ctrl+z (ASCII 26). All buffered data will be stored. 
 *Note:* If too many logs have been created (65533 logs is max), OpenLog will output error '*!Too many logs:1!*', then exit this mode, then it will drop to Command Prompt. If you are parsing OpenLog output, look for '*12<*' before sending serial strings. If you see '*12!*Too many logs...' instead, you know there has been an error.
 # *Append File Logging*: Also known as sequential mode. This mode creates a file called SEQLOG.txt (if it is not already there) and appends any received data to the file. OpenLog will transmit '*12<*' at which time OpenLog is ready to receive data. All received characters are not echoed. You can exit this mode and enter command mode by sending Ctrl+z (ASCII 26). All buffered data will be stored.
