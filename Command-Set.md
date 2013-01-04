@@ -1,69 +1,66 @@
-Upon power up, in default 'NewLog' mode, OpenLog will output '*12<*' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z (ASCII 26 decimal) three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '*>*' (greater than) sign. You can then enter the following commands:
+Upon power up, in default 'NewLog' mode, OpenLog will output '**12<**' (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Press Ctrl+z (ASCII 26 decimal) three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a '**>**' (greater than) sign. You can then enter the following commands:
 
 Remember, once you're in command mode the list of available commands can be brought up by typing '?'.
 
-<h3>Basic Commands</h3>
+###Basic Commands###
 
-*new* _file_: Creates a new file (named _file_ ) in the current directory. Only standard 8.3 file names are supported. "12345678.123" is acceptable. "123456789.123" is not.
-* Ex: *new file1.txt*
+**new** *file*: Creates a new file (named *file*) in the current directory. Only standard 8.3 file names are supported. "12345678.123" is acceptable. "123456789.123" is not.
+* Ex: **new file1.txt**
 
-*append* _file_: Appends text to the end of _file_. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '>' prompt. If the file does not exist it will be created.
-* Ex: *append newfile.csv*
+**append** *file*: Appends text to the end of *file*. Serial data is then read in from the UART in a stream and is not echoed. This is the most common way to use the logger. To exit this state, send the command Ctrl+z (ASCII 26) and OpenLog will return to the '**>**' prompt. If the file does not exist it will be created.
+* Ex: **append newfile.csv**
 
-*write* _file_ +offset+: Writes text to _file_ starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
-* Ex: *write logs.f17 516*
+**write** *file* +offset+: Writes text to *file* starting from the location +offset+ within the file. The text is read from the UART, line by line, and echoed back. To exit this state, send an empty line.
+* Ex: **write logs.f17 516**
 
-*rm* _file_: Deletes _file_ from the current directory. Wild cards are supported starting in version 1.2.
-* Ex: *rm me.txt*
+**rm** *file*: Deletes *file* from the current directory. Wild cards are supported starting in version 1.2.
+* Ex: **rm me.txt**
 ** In v2.4 and above: You can remove directories and any files that may be contained in them.
-** Ex: *rm -rf mydirectory*
+** Ex: **rm -rf mydirectory**
 
-*size* _file_: Displays size of _file_ in bytes.
-* Ex: *size LOG00004.txt*
-* Output: *11*
+**size** *file*: Displays size of *file* in bytes.
+* Ex: **size LOG00004.txt**
+* Output: **11**
 
+###Directory Manipulation###
 
-<h3>Directory Manipulation</h3>
+**ls**: This is the letters 'L' and 'S'. Also called *list file*. Shows the content of the current directory. Wild cards are supported starting in version 1.2.
+* Ex: **ls**
 
-*ls*: This is the letters 'L' and 'S'. Also called *list file*. Shows the content of the current directory. Wild cards are supported starting in version 1.2.
-* Ex: *ls*
+**md** *directory*: Creates a sub directory in the current directory.
+* Ex: **md july_14**
 
-*md* _directory_: Creates a sub directory in the current directory.
-* Ex: *md july_14*
+**cd** *directory*: Change to a sub directory
+* Ex: **cd day_22**
 
-*cd* _directory_: Change to a sub directory
-* Ex: *cd day_22*
+**cd ..**: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between **cd** and **..** to allow the string parser to see the **cd** command.
+* Ex: **cd ..**
 
-*cd ..*: Change to lower directory in tree. This is a bit weird because I'm used to "cd..". There is a space in between *cd* and *..* to allow the string parser to see the *cd* command.
-* Ex: *cd ..*
+**rm** *directory*: Remove a sub directory
+* Ex: **rm temps**
+* Note that the directory must be empty for this command to work. To remove a directory with files in it, use the **rm -rf temps** command.
 
-*rm* _directory_: Remove a sub directory
+###Viewing Files###
 
-    * Ex: *rm temps*
-    * Note that the directory must be empty for this command to work. To remove a directory with files in it, use the *rm -rf temps* command.
+**read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off any of the arguments.
+* Ex: **read LOG00004.TXT 0 5**
+* Output: **Accel**
+* Ex: **read LOG00004.TXT**
+* Output: **Accelerometer X=12 Y=215 Z=317**
+* Ex: **read LOG00004.TXT 1 5 2**
+* Output: **63 63 65 6C**
+* Ex: **read LOG00137.TXT 0 50 3**
+* Output: **André--
+       -þ Extended Character Test** (note that printing option RAW will depend on how your terminal will handle the extended characters)
 
-
-<h3>Viewing Files</h3>
-
-*read* _file_ +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a _file_ starting from +start+ and going to length. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off any of the arguments.
-* Ex: *read LOG00004.TXT 0 5*
-* Output: *Accel*
-* Ex: *read LOG00004.TXT*
-* Output: *Accelerometer X=12 Y=215 Z=317*
-* Ex: *read LOG00004.TXT 1 5 2*
-* Output: *63 63 65 6C*
-* Ex: *read LOG00137.TXT 0 50 3*
-* Output: *André--
-       -þ Extended Character Test* (note that printing option RAW will depend on how your terminal will handle the extended characters)
-
-*cat* _file_: Writes the contents of a file in hex to the screen for viewing. This is sometimes helpful to see that a file is recording correctly without having to pull the SD card and view the file on a computer.
-* Ex: *cat LOG00004.txt*
+**cat** *file*: Writes the contents of a file in hex to the screen for viewing. This is sometimes helpful to see that a file is recording correctly without having to pull the SD card and view the file on a computer.
+* Ex: **cat LOG00004.txt**
 * Output: 
-          *00000000: 41 63 63 65 6c 3a 20 31*
-          *00000008: 32 32 0d*
+          **00000000: 41 63 63 65 6c 3a 20 31**
+          **00000008: 32 32 0d**
 
 
-<h3>System Settings</h3>
+###System Settings###
 
 Remember, on version 1.6 and above, system configuration can be done via the *CONFIG.TXT* file.
 
