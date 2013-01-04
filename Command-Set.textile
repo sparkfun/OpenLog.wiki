@@ -25,7 +25,7 @@ Remember, once you're in command mode the list of available commands can be brou
 
 <h3>Directory Manipulation</h3>
 
-*ls*: Shows the content of the current directory. Wild cards are supported starting in version 1.2.
+*ls*: This is the letters 'L' and 'S'. Also called *list file*. Shows the content of the current directory. Wild cards are supported starting in version 1.2.
 * Ex: *ls*
 
 *md* _directory_: Creates a sub directory in the current directory.
