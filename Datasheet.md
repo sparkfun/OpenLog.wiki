@@ -11,7 +11,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
 * For a full list of commands, see the [Command Set](http://wiki.github.com/sparkfun/OpenLog/command-set) page.
 
-![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)!
+![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)
 
 ###Connections###
 
@@ -24,7 +24,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special [pogo-pin jig](http://www.sparkfun.com/tutorials/138) to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
-![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)!
+![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)
 
 ###Status LEDs###
 
@@ -62,8 +62,8 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 
 ###Dimensions###
 
-![Small OpenLog](http://static.sparkfun.com/images/products/09530-01_i_ma.jpg)!
-![Dimensional drawing](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg)!
+![Small OpenLog](http://static.sparkfun.com/images/products/09530-01_i_ma.jpg)
+![Dimensional drawing](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg)
 
 ###Troubleshooting###
 
@@ -100,11 +100,11 @@ You will need to setup your microcontroller to output serial streams at 9600bps 
 **How do I attach a [FTDI Basic](http://www.sparkfun.com/products/9115) board to OpenLog for configuring and bootloading?**
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
 
-![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg)!
+![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg)
 
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
 
-![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg)!
+![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg)
 
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
