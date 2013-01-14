@@ -11,7 +11,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
 * For a full list of commands, see the [Command Set](http://wiki.github.com/sparkfun/OpenLog/command-set) page.
 
-!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
+![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)!
 
 ###Connections###
 
@@ -24,7 +24,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special [pogo-pin jig](http://www.sparkfun.com/tutorials/138) to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
-!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
+![OpenLog pinout[(http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)!
 
 ###Status LEDs###
 
@@ -62,10 +62,11 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 
 ###Dimensions###
 
-!http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
-!http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg!
+![Small OpenLog](http://static.sparkfun.com/images/products/09530-01_i_ma.jpg)!
+![Dimensional drawing](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg)!
 
-##Troubleshooting<###
+##Troubleshooting###
+
 The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see **12<**. If you don't, make sure your **TXO** and **RXI** pins are connected correctly. **TXO** is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
 
 **I don’t know what baud rate I put it into! Help!** Emergency reset - aka factory defaults. If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps. After a power up you should see **12<**. To get OpenLog into command mode, press ctrl+z three times.
@@ -73,54 +74,60 @@ The easiest way to get OpenLog working is with a serial connection to a computer
 OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the [RS232 Shifter board](http://www.sparkfun.com/products/133), [FTDI Basic](http://www.sparkfun.com/products/9716), or the [FT232 Breakout](http://www.sparkfun.com/products/718).
 
 OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are two error codes:
+
 * 3 Blinks: The SD card failed to initialize. You may need to format the card with FAT/FAT16 on a computer.
 * 5 Blinks: OpenLog has changed to a new baud rate and needs to be power cycled.
 
-The _Card Detect_ feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
+The *Card Detect* feature of the microSD socket is connected to the ATmega328 but we are not currently checking for physical presence. This is because there are some SD sockets that have this feature available, and some that do not. When we began production of OpenLog we were not sure which socket would be available so we skipped this check in the firmware.
 
-*What is the limit on the number of files I can create in the root directory?* 
-Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 10 or 20 files/logs is fine. As you approach thousands of files OpenLog can take multiple seconds to create a new file and start to log.
+**What is the limit on the number of files I can create in the root directory?**
+Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 100 or 200 files/logs is fine. As you approach thousands of files OpenLog can take multiple seconds to create a new file and start to log.
 
-*What is the limit of sub-directories I can create?* 
+**What is the limit of sub-directories I can create?**
 Unknown at this time
 
-*Example Arduino Code:* 
+**Example Arduino Code:**
 The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
-@Serial.begin(9600); //9600bps is default for OpenLog@
-@Serial.println("123");@
-will cause the Arduino to output '*123*' at 9600bps and will be logged by OpenLog. An example Arduino sketch is available "here":http://github.com/sparkfun/OpenLog/raw/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.pde.
 
-*Example C Code:* 
+    Serial.begin(9600); //9600bps is default for OpenLog
+    Serial.println("123");
+
+will cause the Arduino to output **123** at 9600bps and will be logged by OpenLog. There are multiple example sketches available in this repository. If you don't know how to use Github, [download this entire repo](https://github.com/sparkfun/OpenLog/archive/master.zip), and then checkout this tutorial on [how to use Github](http://learn.sparkfun.com/tutorials/whats-a-repo).
+
+**Example C Code:**
 You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
 
-*How do I attach a "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9115 board to OpenLog for configuring and bootloading?*
+**How do I attach a [FTDI Basic](http://www.sparkfun.com/products/9115) board to OpenLog for configuring and bootloading?**
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
 
-!http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg!
+![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg)!
+
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
 
-!http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg!
+![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg)!
+
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
 A picture showing OpenLog in a bread board or a clean diagram using Fritzing would rock. If you can create some of these images, it would help out a lot. Please help!
 
 But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, configure, and quickly bootload new firmware onto OpenLog.
 
-*Why in the world did you do mess up TX and RX like that?*
+**Why in the world did you do mess up TX and RX like that?**
 Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer - instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220
 
-*How do I upgrade the firmware on OpenLog?* 
-See the "Flashing Firmware":http://wiki.github.com/sparkfun/OpenLog/flashing-firmware page for more information.
+**How do I upgrade the firmware on OpenLog?**
+See the [Flashing Firmware](http://wiki.github.com/sparkfun/OpenLog/flashing-firmware) page for more information.
 
-*How do I compile OpenLog?*
-See the "Flashing Firmware":http://wiki.github.com/sparkfun/OpenLog/flashing-firmware page for more information.
+**How do I compile OpenLog?**
+See the [Flashing Firmware](http://wiki.github.com/sparkfun/OpenLog/flashing-firmware) page for more information.
 
-*OpenLog Wiki Pages:*
-    * [[Command Set]]
-    * [[Datasheet]]
-    * [[Example Code]]
-    * [[Continuous Logging]] 
-    * [[Config File]]
-    * [[Design Files]]
-    * [[Flashing Firmware]]
-    * [[Logger Comparison]]
+**OpenLog Wiki Pages:**
+
+* [[Command Set]]
+* [[Datasheet]]
+* [[Example Code]]
+* [[Continuous Logging]] 
+* [[Config File]]
+* [[Design Files]]
+* [[Flashing Firmware]]
+* [[Logger Comparison]]
