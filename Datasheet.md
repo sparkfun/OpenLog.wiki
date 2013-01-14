@@ -1,68 +1,76 @@
 OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenLog is able to talk to very large capacity (tested up to 16GB) SD cards. The whole purpose of this logger was to create a logger that just powered up and worked. OpenLog ships with a standard serial bootloader so you can load new firmware with a simple serial connection.
 
-<h3>The Basics</h3>
-* OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 4800, 9600, 19200, 57600, and 115200bps. We recommend you modify the "config file":https://github.com/sparkfun/OpenLog/wiki/Config-File to work at a different serial speed, but you can also reconfigure OpenLog via software commands. See the "command example sketch":https://github.com/sparkfun/OpenLog/tree/master/OpenLog_CommandTest for more information.
-* The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using windows to format your card. If using Linux, be sure to "create a DOS filesystem":https://github.com/sparkfun/OpenLog/issues/64 after formatting the card.
-* During power up, you will see *12>* or *12<*. *1* indicates the serial connection is established. *2* indicates the SD card has been successfully initialized. 
-** '*<*' indicates OpenLog is ready and will log any serial data received (this is the default mode)
-** '*>*' indicates OpenLog is ready to receive commands.
-* Type *?* at the *>* prompt to bring up a list of supported commands.
+###The Basics###
+
+* OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 2400, 4800, 9600, 14400, 19200, 57600, and 115200bps. We recommend you modify the [config file](https://github.com/sparkfun/OpenLog/wiki/Config-File) to work at a different serial speed, but you can also reconfigure OpenLog via software commands. See the [command example sketch](https://github.com/sparkfun/OpenLog/tree/master/OpenLog_CommandTest) for more information.
+* The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using Windows to format your card. If using Linux, be sure to [create a DOS filesystem](https://github.com/sparkfun/OpenLog/issues/64) after formatting the card.
+* During power up, you will see **12>** or **12<**. **1** indicates the serial connection is established. **2** indicates the SD card has been successfully initialized. 
+ * **<** indicates OpenLog is ready and will log any serial data received (this is the default mode)
+ * **>** indicates OpenLog is ready to receive commands.
+* Type **?** at the **>** prompt to bring up a list of supported commands.
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
-* For a full list of commands, see the "Command Set":http://wiki.github.com/sparkfun/OpenLog/command-set page.
+* For a full list of commands, see the [Command Set](http://wiki.github.com/sparkfun/OpenLog/command-set) page.
 
 !http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
-<h3>Connections</h3>
-* *GRN*: Reset pin and connects to the *GRN* pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
-* *RXI*: Serial input into OpenLog.
-* *TXO*: Serial output from OpenLog.
-* *VCC*: 3.3V to 12V input. We recommend 3.3V to 5V. 
-* *GND*: Ground
-* *BLK*: This pin is connected to GND. Connect this pin to *BLK* on the Arduino Pro Mini.
 
-The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special "pogo-pin jig":http://www.sparkfun.com/commerce/tutorial_info.php?tutorials_id=138 to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
+###Connections###
+
+* **GRN**: Reset pin and connects to the **GRN** pin on the Arduino Pro Mini. Pulling this line low will reset the ATmega328. Because there is a capacitor on this line, holding this line low will _not_ keep OpenLog in reset.
+* **RXI**: Serial input into OpenLog.
+* **TXO**: Serial output from OpenLog.
+* **VCC**: 3.3V to 12V input. We recommend 3.3V to 5V. 
+* **GND**: Ground
+* **BLK**: This pin is connected to GND. Connect this pin to **BLK** on the Arduino Pro Mini.
+
+The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special [pogo-pin jig](http://www.sparkfun.com/tutorials/138) to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
 
 !http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg!
-<h3>Status LEDs</h3>
+
+###Status LEDs###
+
 * STAT1 LED is the LED shown above, right of the word OpenLog and is sitting on PD5 (Arduino D5)
 This LED toggles on/off every time a new character is received. This LED helps troubleshoot and indicate serial communication is working.
 * STAT2 LED is the LED shown above, left of the word OpenLog and is sitting on PB5 (Arduino D13)
 This LED is attached to the SPI Serial Clock line. You will see this LED flash rarely. It only turns on when the SPI interface is active and this is rare as the OpenLog buffers 512 bytes at a time before recording to the SD card. Recording 512 bytes is very fast so the LED is on for very little.
 
-<h3>Features</h3>
+###Features###
+
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
-* Supports *2400*, *4800*, *9600*, *19200*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
+* Supports *2400*, *4800*, *9600*, *19200*, *14400*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
 * Supports 8.3 file names. "12345678.123" is the longest name.
 * All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
-* Recording constant 9600bps datastreams are supported. Throw it everything you've got! Higher datarates are supported with "some considerations":https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging.
+* Recording constant 9600bps datastreams are supported. Throw it everything you've got! Higher datarates are supported with [some considerations](https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging).
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
 * If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
-* Pre-programmed STK500 (Arduino compatible) serial bootloader running at 57600bps @ 16MHz
+* Pre-programmed STK500 (Arduino Uno compatible) serial bootloader running at 57600bps @ 16MHz with Optiboot improvements.
 
-Please note: The preloaded STK500 serial bootloader is 2k bytes of flash, and begins at 0x7800 (30,720). If you are modifying the stock OpenLog firmware and the new code is larger than 30,719 bytes, you will get verification errors during serial bootloading. *Warning:* some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type '*?*'. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
+**Bootloader Note:** The preloaded Optiboot serial bootloader uses the upper 500 bytes of flash. If you are modifying the stock OpenLog firmware and the new code is larger than 32,256, you will get verification errors during serial bootloading. **Warning:** some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type **?**. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
 
-<h3>Power</h3>
-Input voltage on VCC can be 3.3 to 12V. Input voltage on *RXI* pin must not exceed 6V. Output voltage on *TXO* pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
+###Power###
+Input voltage on VCC can be 3.3 to 12V. Input voltage on **RXI** pin must not exceed 6V. Output voltage on **TXO** pin will not be greater than 3.3V. This may cause problems with some systems - for example if your attached microcontroller requires 4V minimum for serial communication (this is rare).
 
 OpenLog has reverse power protection. The Micrel voltage regulator can take some serious abuse (reverse power applied, over current shut down, over voltage protection). All parts are static sensitive, but the ATmega328 and Micrel regulator have built-in static protection.
 
-*Current consumption:*
+**Current consumption:**
+
 * 2mA Idle
 * 6mA Actively writing to a file
 
 6mA is rare. The vast majority of the time OpenLog is idle. Writing to the SD card (6mA) happens once a 512 byte buffer fills up. Recording that buffer completes in a fraction of a second so the average consumption is very near 5mA unless you are pounding the serial port at 115200bps with a constant data stream.
 
-*Note:* OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for 5 seconds or more, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
+**Note:** OpenLog may lose characters if power is removed. During an append, OpenLog will buffer 512 characters at a time. That means that if the system loses power while reading in characters, you may loose up to, but no more than, 511 characters. This is important for low power systems where you may not know when the battery or power will die. OpenLog should record each buffer as it receives each 512 byte chunk. The only way to exit an append is with Ctrl+z (ASCII 26). In firmware v1.3 and above, OpenLog has an auto-store feature. If OpenLog is idle for more than 2 seconds, it will auto-save any characters in the buffer. This is very helpful for systems that store a few characters every few seconds. This feature also significantly saves on power.
 
-<h3>Dimensions</h3>
+###Dimensions###
+
 !http://static.sparkfun.com/images/products/09530-01_i_ma.jpg!
 !http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg!
 
-<h3>Troubleshooting</h3>
-The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see '*12<*'. If you don't, make sure your *TXO* and *RXI* pins are connected correctly. *TXO* is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
+##Troubleshooting<###
+The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see **12<**. If you don't, make sure your **TXO** and **RXI** pins are connected correctly. **TXO** is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
 
-*I don’t know what baud rate I put it into! Help! :* Emergency reset - aka factory defaults. If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps. After a power up you should see '*12<*'. To get OpenLog into command mode, press ctrl+z three times.
+**I don’t know what baud rate I put it into! Help!** Emergency reset - aka factory defaults. If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps. After a power up you should see **12<**. To get OpenLog into command mode, press ctrl+z three times.
 
-OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the "RS232 Shifter board":http://www.sparkfun.com/commerce/product_info.php?products_id=133, "FTDI Basic":http://www.sparkfun.com/commerce/product_info.php?products_id=9716, or the "FT232 Breakout":http://www.sparkfun.com/commerce/product_info.php?products_id=718.
+OpenLog communicates with TTL, not RS232, because it is meant to be connected with a microcontroller or an embedded project. If you are connecting OpenLog to a computer, you will need a TTL-to-RS232 converter board such as the [RS232 Shifter board](http://www.sparkfun.com/products/133), [FTDI Basic](http://www.sparkfun.com/products/9716), or the [FT232 Breakout](http://www.sparkfun.com/products/718).
 
 OpenLog has two onboard LEDs. STAT1 will blink with an error code if something is wrong. Currently there are two error codes:
 * 3 Blinks: The SD card failed to initialize. You may need to format the card with FAT/FAT16 on a computer.
