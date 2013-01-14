@@ -15,8 +15,8 @@ Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the l
 
 **rm** *file*: Deletes *file* from the current directory. Wild cards are supported starting in version 1.2.
 * Ex: **rm me.txt**
-** In v2.4 and above: You can remove directories and any files that may be contained in them.
-** Ex: **rm -rf mydirectory**
+ * In v2.4 and above: You can remove directories and any files that may be contained in them.
+ * Ex: **rm -rf mydirectory**
 
 **size** *file*: Displays size of *file* in bytes.
 * Ex: **size LOG00004.txt**
@@ -63,9 +63,9 @@ Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the l
 
 Remember, on version 1.6 and above, system configuration can be done via the **CONFIG.TXT** file.
 
-**echo** *on/off*: New in version 2.3. This command allows you to turn on or off echo. This command is not stored in memory and defaults to *echo on* at each power up. By turning echo off, OpenLog will not echo typed text on the command prompt. This is helpful if OpenLog is embedded into a system where the system does not read back the echoed characters. If you are playing with OpenLog via a terminal, you probably want to leave *echo on* so that you can see the text you are sending to OpenLog. _Note_: During an append you will never see the text you are typing. This is because it takes too much system resources to echo back the text that is being received.
+**echo** *on/off*: New in version 2.3. This command allows you to turn on or off echo. This command is stored in memory and can be controlled by editing the config file. By turning echo off, OpenLog will not echo typed text on the command prompt. This is helpful if OpenLog is embedded into a system where the system does not read back the echoed characters. If you are playing with OpenLog via a terminal, you probably want to leave *echo on* so that you can see the text you are sending to OpenLog. **Note**: During normal logging you will not see the characters sent to OpenLog. This is because it takes too much system resources to echo back the text that is being received.
 
-**verbose** *on/off*: New in version 2.3. This command turns on or off verbose error reporting. This command is not stored in memory and defaults to *verbose on* at each power up. By turning off verbose errors, OpenLog will respond with only a '!' if there is an error rather that "unknown command: oodf" (for example). This '!' character is easier for embedded systems to parse than the full error. If you are playing with OpenLog via a terminal, you probably want to leave *verbose on* so that you can see full error messages.
+**verbose** *on/off*: New in version 2.3. This command turns on or off verbose error reporting. This command is stored in memory and can be controlled by editing the config file. By turning off verbose errors, OpenLog will respond with only a '!' if there is an error rather that "unknown command: oodf" (for example). This '!' character is easier for embedded systems to parse than the full error. If you are playing with OpenLog via a terminal, you probably want to leave *verbose on* so that you can see full error messages.
 
 **baud**: Brings up a system menu to select a baud rate. **9600 8N1 is the default**. Supported baud rates:
 
@@ -94,7 +94,7 @@ Additional baud rates are achievable but these are the most common baud rates. T
 Original OpenLog firmware (versions v1.5 and below) required you to press ctrl+z to enter command mode. What we found was that many users had OpenLog attached to the TX pin on an Arduino. When you hit the 'Upload' button in the Arduino IDE, serial characters start flowing to the Arduino board in rapid succession - the Arduino is reprogramming! The problem is that there is a strong chance that one of these reprogramming characters will be ctrl+z (ASCII 26) causing OpenLog (who is diligently logging all these crazy characters as it 'listens' to the TX pin) to drop to command mode. Now when you go to run your sketch, OpenLog is not responding? That's because it's sitting in command mode. Firmware v1.51 and above fixes this issue by setting the escape sequence to three ctrl+z characters. You have to hit ctrl+z *three* times to get it to drop to command mode. During a bootload of an Arduino, it is highly unlikely (but still possible) to see three such characters stream by. Both the type of escape character and the number of required escape characters are user configurable. '**$$$**' is a common configuration string for old AT systems. We decided to stick with ctrl+z because that's what we've been using since the beginning. **Remember:** if things get out of hand and you forget what escape character you've set, or how many you need to hit, you can always do an emergency reset by holding the RX pin to ground during a power up. This will cause OpenLog to default to 9600bps, with escape character of ctrl+z sent three times.
 
 **Note for Arduino users:**
-If you are using openlog with either the built-in serial library, or new software serial library, you may have noticed that command mode appears to be not working. This is because **Serial.println()** appears to send both newline AND carriage return. To overcome this use the \r instead of ln:
+If you are using OpenLog with either the built-in serial library, or new software serial library, you may have noticed that command mode appears to be not working. This is because **Serial.println()** appears to send both newline AND carriage return. To overcome this use the \r instead of Serial.println():
 
     Serial.print("Your command\r");
 
@@ -119,11 +119,11 @@ As of firmware version 1.6 and above, you no longer need to use a terminal to re
 
 **OpenLog Wiki Pages:**
 
-    * [[Command Set]]
-    * [[Datasheet]]
-    * [[Example Code]]
-    * [[Continuous Logging]] 
-    * [[Config File]]
-    * [[Design Files]]
-    * [[Flashing Firmware]]
-    * [[Logger Comparison]]
+* [[Command Set]]
+* [[Datasheet]]
+* [[Example Code]]
+* [[Continuous Logging]] 
+* [[Config File]]
+* [[Design Files]]
+* [[Flashing Firmware]]
+* [[Logger Comparison]]
