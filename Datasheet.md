@@ -65,7 +65,7 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 ![Small OpenLog](http://static.sparkfun.com/images/products/09530-01_i_ma.jpg)!
 ![Dimensional drawing](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg)!
 
-##Troubleshooting###
+###Troubleshooting###
 
 The easiest way to get OpenLog working is with a serial connection to a computer. Power up OpenLog and you should see **12<**. If you don't, make sure your **TXO** and **RXI** pins are connected correctly. **TXO** is an output pin from OpenLog and will need to be connected to a input pin on your serial conversion board. 
 
@@ -92,7 +92,7 @@ The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin o
     Serial.begin(9600); //9600bps is default for OpenLog
     Serial.println("123");
 
-will cause the Arduino to output **123** at 9600bps and will be logged by OpenLog. There are multiple example sketches available in this repository. If you don't know how to use Github, [download this entire repo](https://github.com/sparkfun/OpenLog/archive/master.zip), and then checkout this tutorial on [how to use Github](http://learn.sparkfun.com/tutorials/whats-a-repo).
+will cause the Arduino to output **123** at 9600bps and will be logged by OpenLog. There are multiple example sketches available in this repository. If you don't know how to use Github, [download this entire repo](https://github.com/sparkfun/OpenLog/archive/master.zip) to get the example Arduino sketches and then checkout this tutorial on [how to use Github](http://learn.sparkfun.com/tutorials/whats-a-repo).
 
 **Example C Code:**
 You will need to setup your microcontroller to output serial streams at 9600bps 8N1. Almost all microcontrollers now have a UART and are configurable for this setup. 
