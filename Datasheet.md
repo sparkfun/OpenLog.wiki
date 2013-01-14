@@ -113,7 +113,7 @@ A picture showing OpenLog in a bread board or a clean diagram using Fritzing wou
 But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, configure, and quickly bootload new firmware onto OpenLog.
 
 **Why in the world did you do mess up TX and RX like that?**
-Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer - instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220
+Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer - instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an [Arduino Mini Pro](http://www.sparkfun.com/products/11114)
 
 **How do I upgrade the firmware on OpenLog?**
 See the [Flashing Firmware](http://wiki.github.com/sparkfun/OpenLog/flashing-firmware) page for more information.
