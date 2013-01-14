@@ -2,7 +2,7 @@
 
 As of firmware version 1.6 and above, you no longer need to use a terminal to reconfigure OpenLog. Simply edit the **config.txt** file (capitalization is *not* important) and change *9600* to *57600* and OpenLog will operate at 57600bps the next time you power it up. This is pretty handy! Rather than hooking up a serial connection and opening up a terminal window, you can now edit many of the settings on OpenLog via an SD card reader and a text editor.
 
-The default config file has one line and looks like this: **9600,26,3,0,0,0** Note that these are regular visible characters (no non-visible or binary values please). Each value is separated by a comma:
+The default config file has one line and looks like this: **9600,26,3,0,1,1** Note that these are regular visible characters (no non-visible or binary values please). Each value is separated by a comma:
 
 * **9600**: The communication baud rate. 9600bps by default. Acceptable values are 2400, 4800, 9600, 19200, 38400, 57600, 115200.
 * **26**: The [ASCII](http://www.asciitable.com) value (in decimal form) for the escape character. 26 is ctrl+z. 36 is '$'. 
@@ -18,16 +18,17 @@ Here are the different ways that OpenLog can change its system settings:
 * Changes through command prompt: If system settings are changed through the command prompt (either over a serial connection or via microcontroller serial commands) those changes will be recorded both to system EEPROM and to the CONFIG.TXT file.
 * Emergency reset: If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times. This will re-write both the internal EEPROM settings and the config.txt settings file to a known-good state.
 
-If the config file is found to be corrupt or contains illegal values, OpenLog will always go to its safety settings of *9600,26,3,0,1,1*. OpenLog will always delete the CONFIG.TXT file and then write back the values that it found. This protects against odd values or illegal characters living in the config file.
+If the config file is found to be corrupt or contains illegal values, OpenLog will always go to its safety settings of *9*600,26,3,0,1,1**. OpenLog will always delete the CONFIG.TXT file and then write back the values that it found. This protects against odd values or illegal characters living in the config file.
 
 Remember, if you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND  jumper. OpenLog is now reset to 9600bps, the escape command is reset to ctrl+z sent consecutively three times, and CONFIG.TXT will be properly recreated with default, safe values.
 
 *OpenLog Wiki Pages:*
-    * [[Command Set]]
-    * [[Datasheet]]
-    * [[Example Code]]
-    * [[Continuous Logging]] 
-    * [[Config File]]
-    * [[Design Files]]
-    * [[Flashing Firmware]]
-    * [[Logger Comparison]]
+
+* [[Command Set]]
+* [[Datasheet]]
+* [[Example Code]]
+* [[Continuous Logging]] 
+* [[Config File]]
+* [[Design Files]]
+* [[Flashing Firmware]]
+* [[Logger Comparison]]
