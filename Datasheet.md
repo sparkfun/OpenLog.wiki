@@ -36,7 +36,7 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 ###Features###
 
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
-* Supports *2400*, *4800*, *9600*, *19200*, *14400*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
+* Supports *1200*, *2400*, *4800*, *9600*, *19200*, *14400*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
 * Supports 8.3 file names. "12345678.123" is the longest name.
 * All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
 * Recording constant 9600bps datastreams are supported. Throw it everything you've got! Higher datarates are supported with [some considerations](https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging).
