@@ -69,6 +69,7 @@ Remember, on version 1.6 and above, system configuration can be done via the **C
 
 **baud**: Brings up a system menu to select a baud rate. **9600 8N1 is the default**. Supported baud rates:
 
+* 1200
 * 2400
 * 4800
 * 9600
