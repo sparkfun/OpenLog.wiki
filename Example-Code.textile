@@ -2,11 +2,11 @@
 
 Need some example code to get you started? Have a look at these example Arduino v1.0 sketches.
 
-"OpenLog_Test_Sketch":https://github.com/sparkfun/OpenLog/blob/master/OpenLog_Test_Sketch/OpenLog_Test_Sketch.ino shows how to send large amounts of data and changing variables from an Arduino to OpenLog.
+"OpenLog_Test_Sketch":https://github.com/sparkfun/OpenLog/blob/master/firmware/examples/OpenLog_Test_Sketch/OpenLog_Test_Sketch.ino shows how to send large amounts of data and changing variables from an Arduino to OpenLog.
 
-"OpenLog_CommandTest":https://github.com/sparkfun/OpenLog/blob/master/OpenLog_CommandTest/OpenLog_CommandTest.ino will reset the OpenLog and send the commands to create a file called nate519.txt. This is useful if you need low level command control of the OpenLog (creating new files for example).
+"OpenLog_CommandTest":https://github.com/sparkfun/OpenLog/blob/master/firmware/examples/OpenLog_CommandTest/OpenLog_CommandTest.ino will reset the OpenLog and send the commands to create a file called nate519.txt. This is useful if you need low level command control of the OpenLog (creating new files for example).
 
-"OpenLog_ReadExample":https://github.com/sparkfun/OpenLog/blob/master/OpenLog_ReadExample/OpenLog_ReadExample.ino shows how to create a random file on OpenLog, write some text and variables to it, then read it back to the terminal.
+"OpenLog_ReadExample":https://github.com/sparkfun/OpenLog/blob/master/firmware/examples/OpenLog_ReadExample/OpenLog_ReadExample.ino shows how to create a random file on OpenLog, write some text and variables to it, then read it back to the terminal.
 
 *OpenLog Wiki Pages:*
     * [[Command Set]]
