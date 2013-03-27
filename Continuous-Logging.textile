@@ -29,7 +29,7 @@ At 9600bps that is 960 bytes (10 bits per byte) per second. That is 1.04ms per b
 * 57600bps = 0.174ms per byte = 88ms before buffer is overrun 
 * 115200bps = 0.087ms per byte = 44ms before buffer is overrun
 
-Most SD cards have a faster record time than 250ms but you won't know ahead of time. This response time can be affected by the 'class' of the card and by how much data is already on the card. The solution is to use a lower baud rate or increase the amount of time between the characters sent at the higher baud rate. There have also been discussions of "moving to an external RAM solution":https://github.com/nseidle/OpenLog/issues/62.
+Most SD cards have a faster record time than 250ms but you won't know ahead of time. This response time can be affected by the 'class' of the card and by how much data is already on the card. The solution is to use a lower baud rate or increase the amount of time between the characters sent at the higher baud rate. There have also been discussions of "moving to an external RAM solution":https://github.com/sparkfun/OpenLog/issues/62.
 
 *This card works but this one doesn't*
 There are _many_ different types of card manufacturers, relabeled cards, card sizes, and card classes. It's maddening. We always use a regular, generic, 1GB microSD card. It works great for us at 9600bps. If you need higher baud rates you may want to try larger, class 6 and above cards. We cannot guarantee that a faster card will work better - the problem is very spotty and hard to track down.
