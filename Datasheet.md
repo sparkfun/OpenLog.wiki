@@ -108,7 +108,9 @@ Note that these images are not to scale. The FTDI board is exactly the width of 
 
 Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
 
-A picture showing OpenLog in a bread board or a clean diagram using Fritzing would rock. If you can create some of these images, it would help out a lot. Please help!
+![FTDI to OpenLog Fritzing Image](https://raw.github.com/sparkfun/OpenLog/master/FTDI-OpenLog-Fritzing.png)
+
+It's easiest to use a breadboard to make the connection from an FTDI to an OpenLog.
 
 But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, configure, and quickly bootload new firmware onto OpenLog.
 
