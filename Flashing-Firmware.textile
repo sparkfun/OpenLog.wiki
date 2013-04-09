@@ -29,6 +29,8 @@ Most of the data logging projects (such as logging the temperature of your compo
 *Why are you using beta versions of SerialPort and SdFat?*
 These awesome updated libraries from Bill allow us to arbitrarily declare how big the TX and RX buffers should be. For OpenLog the TX buffer needs to be very small (nearly 0) and the RX buffer needs to be as large as possible. Using these two libraries together we can greatly increase the performance of OpenLog.
 
+---
+
 <h3>The following are outdated instructions for updating firmware version 2</h3>
 
 From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE. Note that Arduino v1.0 is not yet supported.
@@ -49,6 +51,8 @@ Most of the data logging projects (such as logging the temperature of your compo
 
 *Why am I replacing the HardwareSerial.cpp?*
 The HardwareSerial.cpp file controls how the serial receive interrupt is handled. OpenLog has to receive characters as fast and as cleanly as possible so OpenLog has its own serial receive interrupt. Be sure not to confuse your normal installation of Arduino with this modified form of Arduino only to be used for OpenLog compiling. Compiling regular Sketches using this special version of Arduino will drive you mad because the serial interrupts will not work.
+
+---
 
 <h3>The following are outdated instructions for updating firmware version 1</h3>
 
