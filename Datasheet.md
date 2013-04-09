@@ -2,7 +2,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 
 ###The Basics###
 
-* OpenLog runs at 3.3-5V at 9600bps by default. This is configurable to 1200, 2400, 4800, 9600, 14400, 19200, 38400, 57600, and 115200bps. We recommend you modify the [config file](https://github.com/sparkfun/OpenLog/wiki/Config-File) to work at a different serial speed, but you can also reconfigure OpenLog via software commands. See the [command example sketch](https://github.com/sparkfun/OpenLog/blob/master/firmware/examples/OpenLog_CommandTest/OpenLog_CommandTest.ino) for more information.
+* OpenLog runs at 3.3-5V at 9600bps by default. The baud rate is configurable from 300bps to 1000000bps. We recommend you modify the [config file](https://github.com/sparkfun/OpenLog/wiki/Config-File) to work at a different serial speed, but you can also reconfigure OpenLog via software commands. See the [command example sketch](https://github.com/sparkfun/OpenLog/blob/master/firmware/examples/OpenLog_CommandTest/OpenLog_CommandTest.ino) for more information.
 * The microSD card can be any size from 64MB to 16GB. Before using OpenLog be sure to format the card either FAT16 or FAT32. We recommend using Windows to format your card. If using Linux, be sure to [create a DOS filesystem](https://github.com/sparkfun/OpenLog/issues/64) after formatting the card.
 * During power up, you will see **12>** or **12<**. **1** indicates the serial connection is established. **2** indicates the SD card has been successfully initialized. 
  * **<** indicates OpenLog is ready and will log any serial data received (this is the default mode)
@@ -36,12 +36,12 @@ This LED is attached to the SPI Serial Clock line. You will see this LED flash r
 ###Features###
 
 * Supports automatic log generation and recording. Turn on OpenLog, wait ~2 seconds and start throwing text at it!
-* Supports *1200*, *2400*, *4800*, *9600*, *19200*, *14400*, *38400*, *57600*, and *115200* serial baud rates at 8-N-1.
+* Supports any baudrate from *300* to *1,000,000* at 8-N-1.
 * Supports 8.3 file names. "12345678.123" is the longest name.
-* All file names are capital and alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
+* All file names are alpha-numeric. "MYLOG1.SZZ" is ok, "Hi !e_.txt" may not work.
 * Recording constant 9600bps datastreams are supported. Throw it everything you've got! Higher datarates are supported with [some considerations](https://github.com/sparkfun/OpenLog/wiki/Continuous-Logging).
 * The change directory command is a bit weird. Normally it's 'cd..' but to change to a lower dir, use 'cd ..' (space between cd and ..)
-* If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times.
+* If you get OpenLog stuck into an unknown baudrate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to 9600bps with an escape character of ctrl+z sent three consecutive times. **Note:** This feature can be overridden if needed. See [configuration file](https://github.com/sparkfun/OpenLog/wiki/Config-File) for more information.
 * Pre-programmed STK500 (Arduino Uno compatible) serial bootloader running at 57600bps @ 16MHz with Optiboot improvements.
 
 **Bootloader Note:** The preloaded Optiboot serial bootloader uses the upper 500 bytes of flash. If you are modifying the stock OpenLog firmware and the new code is larger than 32,256, you will get verification errors during serial bootloading. **Warning:** some early units (sold in December of 2009) of OpenLog did not have a bootblock protection lock bit set and will overwrite the bootloader. To check if you have one of these versions, drop to command mode and type **?**. The OpenLog firmware version number is shown at the top of the menu. Everything after v1.0 (v1.1 and above) is good and does not have this problem.
@@ -84,7 +84,7 @@ The *Card Detect* feature of the microSD socket is connected to the ATmega328 bu
 Currently the log number limit is 65,534. You can load hundreds of files into the root directory, but OpenLog will perform more and more slowly as more files are introduced. We recommend logging to a freshly formatted FAT16 microSD card. 100 or 200 files/logs is fine. As you approach thousands of files OpenLog can take multiple seconds to create a new file and start to log.
 
 **What is the limit of sub-directories I can create?**
-Unknown at this time
+OpenLog currently supports two sub directories but can be increased by changing the code, recompiling, and loading the new firmware onto OpenLog. Change the definition of FOLDER_TRACK_DEPTH from 2 to the number of sub-directories you need to support.
 
 **Example Arduino Code:**
 The easiest way to use OpenLog with an Arduino is to simply attach the RXI pin on the OpenLog to the TX pin on the Arduino. Anything that the Arduino outputs (sensor readings, GPS coordinates, etc) will be recorded. 
