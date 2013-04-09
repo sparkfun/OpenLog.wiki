@@ -67,18 +67,7 @@ Remember, on version 1.6 and above, system configuration can be done via the **C
 
 **verbose** *on/off*: New in version 2.3. This command turns on or off verbose error reporting. This command is stored in memory and can be controlled by editing the config file. By turning off verbose errors, OpenLog will respond with only a '!' if there is an error rather that "unknown command: oodf" (for example). This '!' character is easier for embedded systems to parse than the full error. If you are playing with OpenLog via a terminal, you probably want to leave *verbose on* so that you can see full error messages.
 
-**baud**: Brings up a system menu to select a baud rate. **9600 8N1 is the default**. Supported baud rates:
-
-* 1200
-* 2400
-* 4800
-* 9600
-* 19200
-* 38400
-* 57600
-* 115200
-
-Additional baud rates are achievable but these are the most common baud rates. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
+**baud**: Brings up a system menu to enter a baud rate. **9600 8N1 is the default**. Any baudrate between 300bps and 1Mbps is supported. You *can* put OpenLog in a baud rate of 67715 (very weird, unsupported  rate) so be cautious. You can always change the baud rate via the [configuration file](https://github.com/sparkfun/OpenLog/wiki/Config-File) as well. The baud rate selection is immediate and OpenLog requires a power cycle for the settings to take effect. The baud rate is stored to EEPROM and is loaded every time OpenLog powers up. 
 
 **Remember**: If you get OpenLog stuck into an unknown baud rate, there is a safety mechanism built-in. Tie the RX pin to ground and power up OpenLog. You should see the LEDs blink back and forth for 2 seconds, then blink in unison. Now power down OpenLog and remove the RX/GND jumper. OpenLog is now reset to **9600bps** with an escape character of 'ctrl+z' pressed three consecutive times. **Note:** This feature can be overridden by setting the *Emergency Override* bit to 1. See [configuration file](https://github.com/sparkfun/OpenLog/wiki/Config-File) for more information.
 
