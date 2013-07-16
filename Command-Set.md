@@ -95,7 +95,16 @@ or separately send the value 13 by using
 
 ###Low Level Commands###
 
-**disk**: Shows card manufacturer, status, file system capacity and free storage space.
+**disk**: Shows card manufacturer ID, serial number, manufacturer date and card size. Below is an example of a 1GB generic card:
+
+    Card type: SD2
+    Manufacturer ID: 3
+    OEM ID: SD
+    Product: SU01G
+    Version: 8.0
+    Serial number: 39723042
+    Manufacturing date: 1/2010
+    Card Size: 965120 KB
 
 **init**: Re-initializes the and re-opens the SD card. This is helpful if the SD card stops responding.
 
