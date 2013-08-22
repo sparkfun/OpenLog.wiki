@@ -38,7 +38,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the l
 
 **rm** *directory*: Remove a sub directory
 * Ex: **rm temps**
-* Note that the directory must be empty for this command to work. To remove a directory with files in it, use the **rm -rf temps** command.
+* Note the directory must be empty for this command to work. To remove a directory with files in it, use the **rm -rf temps** command.
 
 ###Viewing Files###
 
