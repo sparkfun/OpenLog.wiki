@@ -6,7 +6,7 @@ The default config file has one line and looks like this: **9600,26,3,0,1,1,0** 
 
 * **9600**: The communication baud rate. 9600bps is default. Acceptable values are 2400, 4800, 9600, 19200, 38400, 57600, 115200.
 * **26**: The [ASCII](http://www.asciitable.com) value (in decimal form) for the escape character. 26 is ctrl+z and is default. 36 is '$' and is a commonly used escape character. 
-* **3**: The number of escape characters required. By default it is three so you must hit ctrl+z three time to drop to command mode.
+* **3**: The number of escape characters required. By default it is three so you must hit ctrl+z three time to drop to command mode. In v3.3 and newer you can set this from 0 to 254. Setting the number to zero will disable escape character checking completely.
 * **0**: System mode. OpenLog starts in newlog mode (0) by default. Acceptable values are 0 = New Log, 1 = Sequential Log, or 2 = Command mode.
 * **1**: Verbose mode. Extended (verbose) error messages are turned on by default. Setting this to 1 turns on verbose error messages such as **unknown command: remove !**. Setting this to 0 turns off verbose errors but will respond with a '!' if there is an error. Turning off verbose mode is handy if you are trying to handle errors from an embedded system.
 * **1**: Echo mode. While in command prompt characters are echoed by default. Setting this to 0 turns off character echo. Turning off echo is handy if you are trying to handle errors and don't want to have the sent commands echoing back to the sender.
