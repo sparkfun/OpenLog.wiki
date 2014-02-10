@@ -22,7 +22,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 * **GND**: Ground
 * **BLK**: This pin is connected to GND. Connect this pin to **BLK** on the Arduino Pro Mini.
 
-The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special [pogo-pin jig](http://www.sparkfun.com/tutorials/138) to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs.
+The four pins shown at the top of the board are connected to the SPI pins for programming. We use a special [pogo-pin jig](http://www.sparkfun.com/tutorials/138) to program the serial bootloader onto each board. You are welcome to connect to them but realize the SPI pins are shared with the interface to the SD socket so you might not want to use them as GPIOs. From left to right, the pins are RST, SCK, MOSI, and MISO respectively. You can find more information regarding this in the Eagle files. 
 
 ![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)
 
