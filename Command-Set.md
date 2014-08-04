@@ -42,7 +42,7 @@ Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the l
 
 ###Viewing Files###
 
-**read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. If +start+ is omitted the entire file is reported. If length is omitted the entire contents from the starting point is read. If TYPE is omitted the unit will report in ASCII. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off some trailing arguments as shown:
+**read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. A *file*name is required. If +start+ is omitted the entire file is reported. If length is omitted the entire contents from the starting point is read. If TYPE is omitted the unit will report in ASCII. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off some trailing arguments as shown:
 
 * Example basic read, omitted flags: **read LOG00004.TXT**
 * Output: **Accelerometer X=12 Y=215 Z=317**
