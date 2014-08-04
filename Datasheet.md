@@ -63,7 +63,7 @@ OpenLog has reverse power protection. The Micrel voltage regulator can take some
 ###Dimensions###
 
 ![Small OpenLog](http://static.sparkfun.com/images/products/09530-01_i_ma.jpg)
-![Dimensional drawing](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Dimensional.jpg)
+![Dimensional drawing](https://raw.githubusercontent.com/sparkfun/OpenLog/master/OpenLog-Dimensional%20Drawing.png)
 
 ###Troubleshooting###
 
