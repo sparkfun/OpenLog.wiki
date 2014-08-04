@@ -11,7 +11,7 @@ OpenLog is a simple serial logger based on the ATmega328 running at 16MHz. OpenL
 * If you are actively logging in NewLog or SeqLog mode, sending Ctrl+z (ASCII 26) three times will exit logging mode and enter command mode.
 * For a full list of commands, see the [Command Set](http://wiki.github.com/sparkfun/OpenLog/command-set) page.
 
-![OpenLog pinout](http://github.com/downloads/sparkfun/OpenLog/OpenLog-Pinout.jpg)
+![OpenLog pinout](https://raw.githubusercontent.com/sparkfun/OpenLog/master/FTDI-Connections.jpg)
 
 ###Connections###
 
