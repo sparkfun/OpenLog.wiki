@@ -100,7 +100,7 @@ You will need to setup your microcontroller to output serial streams at 9600bps 
 **How do I attach a [FTDI Basic](http://www.sparkfun.com/products/9115) board to OpenLog for configuring and bootloading?**
 You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you have to swap TX and RX.
 
-![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/FTDI-Connections.jpg)
+![FTDI to OpenLog connections](https://raw.githubusercontent.com/sparkfun/OpenLog/master/Fritzing/FTDI-OpenLog-Fritzing.png)
 
 Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
 
