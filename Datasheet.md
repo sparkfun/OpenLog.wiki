@@ -102,14 +102,6 @@ You _can not_ attach an FTDI Basic or FTDI Cable directly. This is because you h
 
 ![FTDI to OpenLog connections](https://raw.githubusercontent.com/sparkfun/OpenLog/master/Fritzing/FTDI-OpenLog-Fritzing.png)
 
-Note that these images are not to scale. The FTDI board is exactly the width of OpenLog. If you can generate a nicer image please do so! 
-
-![FTDI to OpenLog connections](http://github.com/downloads/sparkfun/OpenLog/OpenLog-to-FTDI-Basic.jpg)
-
-Thanks for the live shot Michael! Notice that he uses unsoldered wires. This works but can be a bit finicky (disclaimer).
-
-![FTDI to OpenLog Fritzing Image](https://raw.github.com/sparkfun/OpenLog/master/FTDI-OpenLog-Fritzing.png)
-
 It's easiest to use a breadboard to make the connection from an FTDI to an OpenLog.
 
 But once you've swapped TX/RX, you can easily use an FTDI Basic to talk to, configure, and quickly bootload new firmware onto OpenLog.
