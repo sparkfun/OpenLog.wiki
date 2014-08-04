@@ -1,5 +1,7 @@
 Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the less than sign) at which time you can start throwing characters at it. Those characters will be recorded to LOG#####.TXT. Pressing Ctrl+z (ASCII 26 decimal) three consecutive times will cause OpenLog to exit record mode and drop into command mode. Command mode is signified with a **>** (greater than) sign. You can then enter the following commands.
 
+While OpenLog is in command mode STAT1 will toggle on/off for every character received. The LED will stay on until the next character is received.
+
 **Tip**: Once you're in command mode the list of available commands can be brought up by typing **?**.
 
 ###Basic Commands###
