@@ -42,7 +42,8 @@ Upon power up, in default 'NewLog' mode, OpenLog will output **12<** (note the l
 
 ###Viewing Files###
 
-**read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off any of the arguments.
+**read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off arguments as shown:
+
 * Ex: **read LOG00004.TXT 0 5**
 * Output: **Accel**
 * Ex: **read LOG00004.TXT**
