@@ -1,4 +1,4 @@
-<h3>Updating Firmware on OpenLog v3</h3>
+<h3>Updating OpenLog Firmware</h3>
 
 From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an "FTDI Basic":http://www.sparkfun.com/products/9873 and the "Arduino IDE":http://www.arduino.cc/en/Main/software (OpenLog v4 now compiles under Arduino v1.6.x). 
 
