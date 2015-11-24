@@ -1,16 +1,39 @@
 <h3>Updating Firmware on OpenLog v3</h3>
 
-From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an "FTDI Basic":http://www.sparkfun.com/products/9873 and the "Arduino IDE":http://www.arduino.cc/en/Main/software (OpenLog v3 now compiles under Arduino v1.0). 
+From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an "FTDI Basic":http://www.sparkfun.com/products/9873 and the "Arduino IDE":http://www.arduino.cc/en/Main/software (OpenLog v4 now compiles under Arduino v1.6.x). 
 
-There are two pieces of software on the OpenLog: a bootloader and the firmware. 
+If you've ever purchased an OpenLog it can be upgraded to new features. There are two pieces of software on the OpenLog: a bootloader and the firmware. 
 
 *Figuring out the right bootloader:*
 All OpenLogs sold during and after March of 2012 have a bootloader that is compatible with the "Arduino Uno" board under the Arduino IDE. All OpenLogs sold prior to March of 2012 have a bootloader that is compatible with the "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" board under the Arduino IDE. If you're not sure, start with "Arduino Uno" - it won't hurt anything.
 
-*Figuring out the right firmware:* 
-All OpenLogs can run the latest version of firmware (and all older versions if you really want to go there). 
-
 *To compile and load the latest version of firmware onto your OpenLog:*
+
+# Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
+# Download the "Arduino IDE version 1.6.x":http://www.arduino.cc/en/Main/software 
+# Download the OpenLog firmware either directly "here":https://github.com/sparkfun/OpenLog/archive/master.zip or by checking out the repository (more advanced and not necessary for most people)
+# Get the new beta version of SdFatLib from Bill Greiman's "repo":https://github.com/greiman/SdFat-beta. Get the repo zip "here":https://github.com/greiman/SdFat-beta/archive/master.zip. Copy the SdFat directory to Arduino's "libraries" directory (usually something like C:\Users\GenericUserName\Documents\Arduino\libraries) and close and restart Arduino. To verify it is installed correctly, you should now see 'SdFat' under the File->Examples menu.
+# Get the SerialPort library from Bill Greiman's "repo":https://github.com/greiman/SerialPort. Unzip and copy the SerialPort directory to Arduino's "libraries" directory (usually something like C:\Users\GenericUserName\Documents\Arduino\libraries) and close and restart Arduino. To verify it is installed correctly, you should now see 'SerialPort' under the File->Examples menu.
+# Open the OpenLog sketch and compile.
+# Connect the FTDI basic to your computer, then plug the crossover board into the FTDI, and finally plug the OpenLog into the crossover board.
+# Select the appropriate board under the Arduino Boards menu. You will want "Arduino Uno" for OpenLogs created after March 2012 and "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" for all others. If you're not sure, start with "Arduino Uno" - it won't hurt anything.
+# Select the right COM port to connect to the FTDI Basic
+# Upload the code
+# High five your nearest neighbor
+
+*Why do I need a crossover board? aka Why in the world did you do mess up TX and RX like that?*
+Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer – instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220.
+
+*Why are you using beta versions of SerialPort and SdFat?*
+These awesome updated libraries from Bill allow us to arbitrarily declare how big the TX and RX buffers should be. For OpenLog the TX buffer needs to be very small (0) and the RX buffer needs to be as large as possible. Using these two libraries together we can greatly increase the performance of OpenLog.
+
+---
+
+**The following is outdated instructions for updating to firmware version 3**
+
+You should no longer use Version 3.xx.
+
+*(Old) To compile and load the latest version of firmware onto your OpenLog:*
 
 # Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
 # Download the "Arduino IDE version 1.0.6":http://www.arduino.cc/en/Main/software (check under previous releases). Currently OpenLog cannot be compiled under 1.6.x. Please use 1.0.6.
@@ -23,15 +46,9 @@ All OpenLogs can run the latest version of firmware (and all older versions if y
 # Upload the code
 # High five your nearest neighbor
 
-*Why do I need a crossover board? aka Why in the world did you do mess up TX and RX like that?*
-Most of the data logging projects (such as logging the temperature of your compost pile over 3 months) take place away from a computer. Therefore, OpenLog will probably not be connected to a computer – instead, it will likely be connected to a microcontroller. We made OpenLog so that it can plug directly onto an "Arduino Mini Pro":http://www.sparkfun.com/commerce/product_info.php?products_id=9220.
-
-*Why are you using beta versions of SerialPort and SdFat?*
-These awesome updated libraries from Bill allow us to arbitrarily declare how big the TX and RX buffers should be. For OpenLog the TX buffer needs to be very small (nearly 0) and the RX buffer needs to be as large as possible. Using these two libraries together we can greatly increase the performance of OpenLog.
-
 ---
 
-<h3>The following are outdated instructions for updating firmware version 2</h3>
+**The following are outdated instructions for updating firmware version 2**
 
 From time to time there will be new features released for OpenLog. These instructions will guide you through how to update the firmware using an FTDI Basic and the Arduino v0022 IDE. Note that Arduino v1.0 is not yet supported.
 
