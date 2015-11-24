@@ -70,7 +70,7 @@ The HardwareSerial.cpp file controls how the serial receive interrupt is handled
 
 ---
 
-<h3>The following are outdated instructions for updating firmware version 1</h3>
+**The following are outdated instructions for updating firmware version 1**
 
 Here is the instructions for loading the much older "Version 1":http://github.com/sparkfun/OpenLog/raw/f0e24d162e736a16515ec9e832c5445bdab60070/Code/main.hex OpenLog firmware:
 
