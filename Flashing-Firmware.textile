@@ -9,7 +9,7 @@ All OpenLogs sold during and after March of 2012 have a bootloader that is compa
 
 *To compile and load firmware version 4 onto your OpenLog:*
 
-# Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
+# Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660. Connect them with [male headers](https://www.sparkfun.com/products/116).
 # Download the "Arduino IDE version 1.6.x":http://www.arduino.cc/en/Main/software 
 # Download the OpenLog firmware either directly "here":https://github.com/sparkfun/OpenLog/archive/master.zip or by checking out the repository (more advanced and not necessary for most people)
 # Get the new beta version of SdFatLib from Bill Greiman's "repo":https://github.com/greiman/SdFat-beta. Get the repo zip "here":https://github.com/greiman/SdFat-beta/archive/master.zip. Copy the SdFat directory to Arduino's "libraries" directory (usually something like C:\Users\GenericUserName\Documents\Arduino\libraries) and close and restart Arduino. To verify it is installed correctly, you should now see 'SdFat' under the File->Examples menu.
