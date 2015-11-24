@@ -7,7 +7,7 @@ If you've ever purchased an OpenLog it can be upgraded to new features. There ar
 *Figuring out the right bootloader:*
 All OpenLogs sold during and after March of 2012 have a bootloader that is compatible with the "Arduino Uno" board under the Arduino IDE. All OpenLogs sold prior to March of 2012 have a bootloader that is compatible with the "Arduino Pro or Pro Mini 5V/16MHz w/ ATmega328" board under the Arduino IDE. If you're not sure, start with "Arduino Uno" - it won't hurt anything.
 
-*To compile and load the latest version of firmware onto your OpenLog:*
+*To compile and load firmware version 4 onto your OpenLog:*
 
 # Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
 # Download the "Arduino IDE version 1.6.x":http://www.arduino.cc/en/Main/software 
@@ -29,11 +29,9 @@ These awesome updated libraries from Bill allow us to arbitrarily declare how bi
 
 ---
 
-**The following is outdated instructions for updating to firmware version 3**
+**The following is instructions for updating to firmware version 3** You should no longer use Version 3.xx.
 
-You should no longer use Version 3.xx.
-
-*(Old) To compile and load the latest version of firmware onto your OpenLog:*
+*(Old) To compile and load firmware version 3.xx onto your OpenLog:*
 
 # Get an "FTDI Basic":http://www.sparkfun.com/products/9873 and a "crossover board":http://www.sparkfun.com/products/10660
 # Download the "Arduino IDE version 1.0.6":http://www.arduino.cc/en/Main/software (check under previous releases). Currently OpenLog cannot be compiled under 1.6.x. Please use 1.0.6.
