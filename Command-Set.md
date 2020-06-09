@@ -4,7 +4,7 @@ While OpenLog is in command mode STAT1 will toggle on/off for every character re
 
 **Tip**: Once you're in command mode the list of available commands can be brought up by typing **?**.
 
-###Basic Commands###
+### Basic Commands
 
 **new** *file*: Creates a new file (named *file*) in the current directory. Only standard 8.3 file names are supported. "12345678.123" is acceptable. "123456789.123" is not.
 * Ex: **new file1.txt**
@@ -24,7 +24,7 @@ While OpenLog is in command mode STAT1 will toggle on/off for every character re
 * Ex: **size LOG00004.txt**
 * Output: **11**
 
-###Directory Manipulation###
+### Directory Manipulation
 
 **ls**: This is the letters 'L' and 'S'. Also called *list file*. Shows the content of the current directory. Wild cards are supported starting in version 1.2.
 * Ex: **ls**
@@ -42,7 +42,7 @@ While OpenLog is in command mode STAT1 will toggle on/off for every character re
 * Ex: **rm temps**
 * Note the directory must be empty for this command to work. To remove a directory with files in it, use the **rm -rf temps** command.
 
-###Viewing Files###
+### Viewing Files
 
 **read** *file* +start+ length TYPE: (New in v1.2) Outputs the contents of a file in visible form of a *file* starting from +start+ and going to length. A *file* name is required. If +start+ is omitted the entire file is reported. If length is omitted the entire contents from the starting point is read. If TYPE is omitted the unit will report in ASCII. There are three TYPEs of output, ASCII = 1, HEX = 2, and RAW = 3. You may leave off some trailing arguments as shown:
 
@@ -62,7 +62,7 @@ While OpenLog is in command mode STAT1 will toggle on/off for every character re
     * 00000000: 41 63 63 65 6c 3a 20 31**
     * 00000008: 32 32 0d**
 
-###System Settings###
+### System Settings
 
 Remember, on version 1.6 and above, system configuration can be done via the **CONFIG.TXT** file.
 
@@ -96,7 +96,7 @@ or separately send the value 13 by using
     Serial.print("Your command");
     Serial.write(13);
 
-###Low Level Commands###
+### Low Level Commands
 
 **disk**: Shows card manufacturer ID, serial number, manufacturer date and card size. Below is an example of a 1GB generic card:
 
@@ -115,7 +115,7 @@ or separately send the value 13 by using
 
 **reset**: This will cause OpenLog to jump to location zero and re-run bootloader and then init code. This command is helpful if you need to edit the config file then have OpenLog reset and start using the new configuration. It's not a completely clean reset (watchdog would be better but does not currently work), so use some caution. 
 
-###Configuring OpenLog via a File###
+### Configuring OpenLog via a File
 
 As of firmware version 1.6 and above, you no longer need to use a terminal to reconfigure OpenLog. Simply edit the **config.txt** file (capitalization is not important) and change *9600* to *57600* and OpenLog will operate at 57600bps the next time you power it up. This is pretty handy! Rather than hooking up a serial connection and opening up a terminal window, you can now edit many of the settings on OpenLog via an SD card reader and a text editor. See the [Config File](https://github.com/sparkfun/OpenLog/wiki/Config-File) page for more information.
 
